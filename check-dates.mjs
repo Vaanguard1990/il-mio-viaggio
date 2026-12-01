@@ -8,3 +8,11 @@ assert.equal(idx(new Date(2027, 10, 5)), -1);
 assert.equal(idx(new Date(2027, 10, 28)), 22);
 assert.equal(idx(new Date(2026, 10, 30)), -341);
 console.log("date OK");
+
+// Self-check di giorniA (stessa formula di src/App.jsx)
+const giorniA = (iso, oggi) => { const [y, m, d] = iso.split("-").map(Number); return Math.round((new Date(y, m - 1, d) - new Date(oggi.getFullYear(), oggi.getMonth(), oggi.getDate())) / 86400000); };
+assert.equal(giorniA("2026-12-07", new Date(2026, 11, 1, 23, 50)), 6);
+assert.equal(giorniA("2027-03-28", new Date(2027, 2, 27, 12)), 1); // cambio ora legale
+assert.equal(giorniA("2026-12-01", new Date(2026, 11, 1, 0, 1)), 0);
+assert.equal(giorniA("2026-11-30", new Date(2026, 11, 1)), -1);
+console.log("scadenze OK");

@@ -184,6 +184,65 @@ const TASSE = [
   { luogo: "Osaka", notti: 3, regola: "Esente sotto ¥5.000. ¥200 fino a ¥15.000, ¥400 fino a ¥20.000, ¥500 oltre", stima: "~¥600", nota: "Soglie abbassate da fine 2025" },
 ];
 
+// Scadenze di prenotazioni e pagamenti: compaiono in cima all'app nei 30 giorni prima.
+const SCADENZE = [
+  { data: "2026-12-07", testo: "Volo: apre la vendita del ritorno del 27/11 — prenota il multi-città Turkish con Revolut" },
+  { data: "2026-12-13", testo: "Heymondo: ultimo giorno per recedere senza penali (fine polizza da spostare al 28/11)" },
+  { data: "2027-07-01", testo: "Kinosaki: iniziano a uscire le camere per il 22→24/11 — prenota appena disponibili" },
+  { data: "2027-11-04", testo: "Vessel Inn Tokyo: ultimo giorno di cancellazione gratuita" },
+  { data: "2027-11-06", testo: "Hotel Forza Kanazawa: addebito di 194,20 USD (~€167) su Revolut" },
+  { data: "2027-11-09", testo: "Kuretakeso Takayama: ultimo giorno di cancellazione gratuita" },
+  { data: "2027-11-14", testo: "Tabist kiki Kyoto: addebito di ¥53.907 (~€309) su Revolut" },
+  { data: "2027-11-15", testo: "Tabist kiki Kyoto: ultimo giorno di cancellazione gratuita" },
+  { data: "2027-11-20", testo: "Arty Inn Osaka: addebito di ¥19.131 (~€110) su Revolut" },
+  { data: "2027-11-23", testo: "Arty Inn Osaka: ultimo giorno di cancellazione gratuita" },
+];
+
+// Giorni da oggi a una data ISO (negativo se passata), contati sulle date locali.
+export function giorniA(iso, oggi = new Date()) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return Math.round((new Date(y, m - 1, d) - new Date(oggi.getFullYear(), oggi.getMonth(), oggi.getDate())) / 86400000);
+}
+
+const quando = g => (g === 0 ? "oggi" : g === 1 ? "domani" : g > 0 ? `tra ${g} giorni` : `${-g} giorni fa`);
+const dataIt = iso => new Date(iso + "T12:00").toLocaleDateString("it-IT", { day: "numeric", month: "short", year: "numeric" });
+
+function AvvisiScadenze() {
+  const vicine = SCADENZE.filter(s => { const g = giorniA(s.data); return g >= 0 && g <= 30; });
+  if (!vicine.length) return null;
+  return (
+    <div role="alert" className="mt-4 bg-red-50 border border-red-200 rounded-xl p-4">
+      <h2 className="text-sm font-bold text-red-800 mb-2">🔔 Scadenze in arrivo</h2>
+      {vicine.map(s => (
+        <div key={s.data + s.testo} className="text-sm text-red-900 py-1">
+          <span className="font-semibold">{quando(giorniA(s.data))}</span> ({dataIt(s.data)}) · {s.testo}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ElencoScadenze() {
+  return (
+    <div className="bg-white rounded-xl shadow-sm p-5">
+      <h2 className="text-lg font-bold text-amber-900 mb-1">🔔 Scadenze</h2>
+      <p className="text-xs text-gray-500 mb-3">Nei 30 giorni prima compaiono anche in cima all'app.</p>
+      {SCADENZE.map(s => {
+        const g = giorniA(s.data);
+        return (
+          <div key={s.data + s.testo} className={`flex gap-3 py-2 border-b border-amber-50 ${g < 0 ? "opacity-40" : ""}`}>
+            <div className="w-24 flex-shrink-0">
+              <div className="text-sm font-medium text-gray-800">{dataIt(s.data)}</div>
+              <div className={`text-xs ${g >= 0 && g <= 30 ? "text-red-600 font-semibold" : "text-gray-400"}`}>{quando(g)}</div>
+            </div>
+            <div className="text-sm text-gray-700">{s.testo}</div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 const STATI = {
   pagato: { label: "Pagato", cls: "bg-green-100 text-green-800" },
   prenotato: { label: "Prenotato", cls: "bg-blue-100 text-blue-800" },
@@ -229,6 +288,7 @@ function TabellaCosti({ titolo, sottotitolo, righe, budget }) {
 function BudgetSection() {
   return (
     <div className="space-y-4">
+      <ElencoScadenze />
       <TabellaCosti titolo="🏨 Prenotazioni e volo" budget={3500}
         sottotitolo="Quello che si prenota da casa, pagato con Revolut. Gli importi in yen sono convertiti al cambio dell'addebito o stimati."
         righe={COSTI_PRENOTAZIONI} />
@@ -627,6 +687,7 @@ export default function JapanItinerary() {
       </div>
 
       <div className="max-w-4xl mx-auto px-4">
+        <AvvisiScadenze />
         <div className="grid grid-cols-3 sm:grid-cols-6 gap-1 mt-4 bg-white rounded-xl p-1 shadow-sm">
           {[
             { id: "itinerario", label: "📅 Itinerario" },
