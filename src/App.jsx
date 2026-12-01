@@ -191,6 +191,7 @@ const SCADENZE = [
   { data: "2027-07-01", testo: "Kinosaki: iniziano a uscire le camere per il 22→24/11 — prenota appena disponibili" },
   { data: "2027-11-04", testo: "Vessel Inn Tokyo: ultimo giorno di cancellazione gratuita" },
   { data: "2027-11-06", testo: "Hotel Forza Kanazawa: addebito di 194,20 USD (~€167) su Revolut" },
+  { data: "2027-11-07", testo: "Hotel Forza Kanazawa: ultimo giorno di cancellazione gratuita" },
   { data: "2027-11-09", testo: "Kuretakeso Takayama: ultimo giorno di cancellazione gratuita" },
   { data: "2027-11-14", testo: "Tabist kiki Kyoto: addebito di ¥53.907 (~€309) su Revolut" },
   { data: "2027-11-15", testo: "Tabist kiki Kyoto: ultimo giorno di cancellazione gratuita" },
