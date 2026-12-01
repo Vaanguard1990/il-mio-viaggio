@@ -107,19 +107,23 @@ const DAYS = [
     budget: "Haruka Express: ~¥2.900 (~€18), o ~¥1.800 con lo sconto ICOCA&Haruka" },
 ];
 
-const BUDGET_TRAVEL = [
-  { label: "Volo open-jaw (→Tokyo, Osaka→)", min: 500, max: 780, note: "Multi-città su ITA Matrix/Skyscanner. Metà novembre, media stagione" },
-  { label: "Treni e bus intercity", min: 280, max: 330, note: "Vedi tab Logistica per il dettaglio tratta per tratta" },
-  { label: "Alloggio (21 notti)", min: 1050, max: 1600, note: "Stima sui prezzi Booking reali. Kyoto e Kinosaki sono le voci più pesanti" },
-  { label: "Trasporti locali", min: 85, max: 130, note: "Suica per metro, bus urbani, Takkyubin per i bagagli" },
-  { label: "Ingressi e attrazioni", min: 75, max: 110, note: "Templi, castelli, musei, funivia, illuminazioni serali Kyoto" },
-  { label: "Tasse di soggiorno + uscita", min: 40, max: 75, note: "Pagate in loco a ogni check-out, non incluse nelle prenotazioni online. Vedi tab Logistica" },
+// Costi del viaggio esclusi cibo, shopping e ingressi (quelli stanno nel tab Spese).
+// stato: pagato = già addebitato; prenotato = addebito futuro già fissato; previsto = stima, da prenotare.
+const COSTI_PRENOTAZIONI = [
+  { voce: "Hotel Tokyo — Vessel Inn Ueno Iriya", dettaglio: "6→12 nov · ¥84.688", eur: 462, stato: "pagato" },
+  { voce: "Hotel Takayama — Kuretakeso", dettaglio: "12→15 nov · ¥47.000", eur: 269, stato: "pagato" },
+  { voce: "Hotel Kanazawa — Forza", dettaglio: "15→18 nov · 194,20 USD, addebito 6/11/2027", eur: 167, stato: "prenotato" },
+  { voce: "Hotel Kyoto — Tabist kiki", dettaglio: "18→22 nov · ¥53.907, addebito 14/11/2027", eur: 309, stato: "prenotato" },
+  { voce: "Ryokan Kinosaki", dettaglio: "22→24 nov · camere in vendita da lug-ago 2027", eur: 500, stato: "previsto" },
+  { voce: "Hotel Osaka — Shinsaibashi Arty Inn", dettaglio: "24→27 nov · ¥19.131, addebito 20/11/2027", eur: 110, stato: "prenotato" },
+  { voce: "Volo Turkish Bari → Tokyo, Kansai → Bari", dettaglio: "Tariffa ITA Matrix del 30/11/2026, prenotabile da circa il 7/12", eur: 1252, stato: "previsto" },
 ];
 
-const BUDGET_FOOD = [
-  { label: "Cibo quotidiano (22 gg)", min: 660, max: 1100, note: "€30-50/gg. Le 2 cene kaiseki di Kinosaki sono già nell'alloggio" },
-  { label: "Shopping e souvenir", min: 350, max: 650, note: "Manga, figure, retro gaming, artigianato, dolci" },
-  { label: "Esperienze extra", min: 90, max: 220, note: "Karaoke, sake tasting, cerimonia del tè, laboratorio artigianale" },
+const COSTI_IN_LOCO = [
+  { voce: "Treni e bus tra le città", dettaglio: "Dettaglio tratta per tratta nel tab Logistica", eur: 273, stato: "previsto" },
+  { voce: "Trasporti locali", dettaglio: "Suica per metro e bus, Takkyubin per le valigie", eur: 110, stato: "previsto" },
+  { voce: "Tasse di soggiorno", dettaglio: "~¥4.100, si pagano in hotel", eur: 25, stato: "previsto" },
+  { voce: "eSIM", dettaglio: "20-25 giorni di dati", eur: 20, stato: "previsto" },
 ];
 
 const ROUTE = [
@@ -180,85 +184,59 @@ const TASSE = [
   { luogo: "Osaka", notti: 3, regola: "Esente sotto ¥5.000. ¥200 fino a ¥15.000, ¥400 fino a ¥20.000, ¥500 oltre", stima: "~¥600", nota: "Soglie abbassate da fine 2025" },
 ];
 
-function Tabella({ items, budget, titolo, sottotitolo }) {
-  const min = items.reduce((s, e) => s + e.min, 0);
-  const max = items.reduce((s, e) => s + e.max, 0);
+const STATI = {
+  pagato: { label: "Pagato", cls: "bg-green-100 text-green-800" },
+  prenotato: { label: "Prenotato", cls: "bg-blue-100 text-blue-800" },
+  previsto: { label: "Previsto", cls: "bg-amber-100 text-amber-800" },
+};
+
+function TabellaCosti({ titolo, sottotitolo, righe, budget }) {
+  const somma = stato => righe.filter(r => !stato || r.stato === stato).reduce((t, r) => t + r.eur, 0);
+  const totale = somma();
   return (
     <div className="bg-white rounded-xl shadow-sm p-5">
       <h2 className="text-lg font-bold text-amber-900 mb-1">{titolo}</h2>
-      {sottotitolo && <p className="text-xs text-gray-500 mb-3">{sottotitolo}</p>}
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm border-collapse">
-          <thead><tr className="border-b-2 border-amber-300">
-            <th className="text-left py-2 pr-3 text-amber-900">Voce</th>
-            <th className="text-right py-2 px-2 text-amber-900">Min</th>
-            <th className="text-right py-2 px-2 text-amber-900">Max</th>
-            <th className="text-left py-2 pl-3 text-amber-900 hidden md:table-cell">Note</th>
-          </tr></thead>
-          <tbody>
-            {items.map((e, i) => (
-              <tr key={i} className="border-b border-amber-100 align-top">
-                <td className="py-2 pr-3 font-medium text-gray-800">
-                  {e.label}
-                  <div className="text-xs text-gray-500 md:hidden mt-0.5">{e.note}</div>
-                </td>
-                <td className="py-2 px-2 text-right text-gray-700 whitespace-nowrap">€{e.min}</td>
-                <td className="py-2 px-2 text-right text-gray-700 whitespace-nowrap">€{e.max}</td>
-                <td className="py-2 pl-3 text-gray-500 text-xs hidden md:table-cell">{e.note}</td>
-              </tr>
-            ))}
-            <tr className="border-t-2 border-amber-400 font-bold">
-              <td className="py-2 pr-3 text-amber-900">TOTALE</td>
-              <td className="py-2 px-2 text-right text-amber-800">€{min}</td>
-              <td className="py-2 px-2 text-right text-amber-800">€{max}</td>
-              <td className="py-2 pl-3 text-xs hidden md:table-cell">
-                <span className={budget - max >= 0 ? "text-green-700" : "text-orange-600"}>
-                  Budget €{budget}{budget - max >= 0 ? " ✓" : ` — al massimo sfori di €${max - budget}`}
-                </span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div className="mt-2 text-xs md:hidden">
-        <span className={budget - max >= 0 ? "text-green-700" : "text-orange-600"}>
-          Budget €{budget}{budget - max >= 0 ? " ✓" : ` — al massimo sfori di €${max - budget}`}
-        </span>
+      <p className="text-xs text-gray-500 mb-3">{sottotitolo}</p>
+      {righe.map(r => (
+        <div key={r.voce} className="flex items-start gap-3 py-2 border-b border-amber-50">
+          <div className="flex-1 min-w-0">
+            <div className="text-sm font-medium text-gray-800">{r.voce}</div>
+            <div className="text-xs text-gray-500">{r.dettaglio}</div>
+          </div>
+          <div className="text-right">
+            <div className="text-sm font-semibold text-gray-800 whitespace-nowrap">{r.stato === "previsto" ? "~" : ""}€{r.eur.toLocaleString("it-IT")}</div>
+            <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${STATI[r.stato].cls}`}>{STATI[r.stato].label}</span>
+          </div>
+        </div>
+      ))}
+      <div className="mt-3 space-y-1 text-sm">
+        {Object.keys(STATI).map(k => somma(k) > 0 && (
+          <div key={k} className="flex justify-between text-gray-600"><span>{STATI[k].label}</span><span>€{somma(k).toLocaleString("it-IT")}</span></div>
+        ))}
+        <div className="flex justify-between font-bold text-amber-900 border-t-2 border-amber-300 pt-1">
+          <span>Totale</span><span>€{totale.toLocaleString("it-IT")}</span>
+        </div>
+        {budget && (
+          <div className={`text-xs ${budget >= totale ? "text-green-700" : "text-orange-600"}`}>
+            Budget €{budget.toLocaleString("it-IT")}: {budget >= totale ? `margine di €${(budget - totale).toLocaleString("it-IT")}` : `sfori di €${(totale - budget).toLocaleString("it-IT")}`}
+          </div>
+        )}
       </div>
     </div>
   );
 }
 
 function BudgetSection() {
-  const tMin = BUDGET_TRAVEL.reduce((s, e) => s + e.min, 0);
-  const tMax = BUDGET_TRAVEL.reduce((s, e) => s + e.max, 0);
-  const fMin = BUDGET_FOOD.reduce((s, e) => s + e.min, 0);
-  const fMax = BUDGET_FOOD.reduce((s, e) => s + e.max, 0);
   return (
     <div className="space-y-4">
-      <Tabella items={BUDGET_TRAVEL} budget={3500} titolo="🚄 Budget Viaggio" sottotitolo="22 giorni · 21 notti · arrivo Tokyo, partenza Osaka KIX" />
-      <Tabella items={BUDGET_FOOD} budget={1500} titolo="🍜 Budget Cibo e Shopping" sottotitolo="La voce più elastica: dipende molto dallo stile di viaggio" />
-      <div className="bg-white rounded-xl shadow-sm p-5">
-        <h2 className="text-lg font-bold text-amber-900 mb-3">📊 Quadro complessivo</h2>
-        <div className="grid grid-cols-3 gap-3 text-center">
-          {[
-            { val: tMin + fMin, label: "Frugale", sub: "hostel, konbini" },
-            { val: Math.round((tMin + tMax + fMin + fMax) / 2), label: "Realistico", sub: "lo scenario probabile" },
-            { val: tMax + fMax, label: "Comodo", sub: "hotel migliori, più cene" },
-          ].map((v, i) => (
-            <div key={i} className="bg-amber-50 rounded-lg p-3">
-              <div className="text-xs text-gray-500">{v.label}</div>
-              <div className="text-2xl font-bold text-amber-800 mt-1">€{v.val}</div>
-              <div className="text-xs text-gray-400 mt-0.5">{v.sub}</div>
-            </div>
-          ))}
-        </div>
-        <div className="mt-3 text-center text-sm text-gray-600">
-          Budget disponibile: <span className="font-bold text-green-700">€5.000</span> (€3.500 + €1.500)
-        </div>
-        <div className="mt-3 bg-blue-50 rounded-lg p-3 border border-blue-100 text-xs text-blue-800">
-          <strong>Le due leve se il budget si stringe:</strong> l'alloggio è la voce più elastica (un business hotel a €45 invece di €70 su 21 notti sono €500 di differenza), e colazione al konbini più lunch set a pranzo fanno risparmiare €15-20 al giorno senza rinunciare alle cene buone.
-        </div>
+      <TabellaCosti titolo="🏨 Prenotazioni e volo" budget={3500}
+        sottotitolo="Quello che si prenota da casa, pagato con Revolut. Gli importi in yen sono convertiti al cambio dell'addebito o stimati."
+        righe={COSTI_PRENOTAZIONI} />
+      <TabellaCosti titolo="🚃 Da pagare in loco"
+        sottotitolo="Spostamenti e tasse pagati con i contanti portati in viaggio (€1.500, insieme a cibo, shopping e ingressi)."
+        righe={COSTI_IN_LOCO} />
+      <div className="bg-blue-50 rounded-xl p-4 border border-blue-100 text-xs text-blue-800">
+        <strong>Fuori budget:</strong> assicurazione Heymondo Premium, €87,31 pagati con carta di credito. Cibo, shopping, musei e templi li segni nel tab Spese.
       </div>
     </div>
   );
