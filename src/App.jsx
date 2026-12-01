@@ -112,7 +112,7 @@ const DAYS = [
 const COSTI_PRENOTAZIONI = [
   { voce: "Hotel Tokyo — Vessel Inn Ueno Iriya", dettaglio: "6→12 nov · ¥84.688", eur: 462, stato: "pagato" },
   { voce: "Hotel Takayama — Kuretakeso", dettaglio: "12→15 nov · ¥47.000", eur: 269, stato: "pagato" },
-  { voce: "Hotel Kanazawa — Forza", dettaglio: "15→18 nov · ¥25.746 (col buono Agoda)", eur: 148, stato: "pagato" },
+  { voce: "Hotel Kanazawa — Forza", dettaglio: "15→18 nov · ¥25.746 (col buono Agoda), €147 addebitati", eur: 147, stato: "pagato" },
   { voce: "Hotel Kyoto — Tabist kiki", dettaglio: "18→22 nov · ¥53.907, addebito 14/11/2027", eur: 309, stato: "prenotato" },
   { voce: "Ryokan Kinosaki", dettaglio: "22→24 nov · camere in vendita da lug-ago 2027", eur: 500, stato: "previsto" },
   { voce: "Hotel Osaka — Shinsaibashi Arty Inn", dettaglio: "24→27 nov · ¥19.131, addebito 20/11/2027", eur: 110, stato: "prenotato" },
