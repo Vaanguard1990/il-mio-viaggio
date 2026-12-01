@@ -18,7 +18,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       # Il repo usa il formato SHA-256, che actions/checkout non supporta: clone diretto.
-      - run: git clone --depth 1 "https://github.com/${{ github.repository }}" .
+      - run: git clone --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" .
       - uses: actions/setup-node@v4
         with:
           node-version: 22
