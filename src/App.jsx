@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { DETTAGLI, GUIDA_STAZIONI } from "./dettagli.js";
 
 // Salvataggio sul telefono: può fallire in modalità privata, quindi ogni accesso è protetto.
 function useStored(key, initial) {
@@ -26,7 +27,7 @@ const DAYS = [
     tips: "Le tre tappe sono in fila sulla stessa direttrice: in tutto ti sposti per meno di 10 minuti. Ad Asakusa arriva prima delle 9. Akihabara è messa in coda apposta: i negozi restano aperti fino alle 20-21 e le insegne al neon rendono al buio, mentre Ameyoko chiude verso le 19. Esplora i piani alti dei palazzi, dal terzo al sesto si nasconde il meglio. Super Potato è il tempio del retro gaming.",
     budget: "Metro: ~€4-6 | Street food e pranzo: ~€20" },
   { day: 3, data: "Lun 8 nov", city: "Tokyo", icon: "🌆", title: "Tokyo, asse ovest: Meiji Jingu → Shibuya → Shinjuku",
-    description: "Mattina presto: Meiji Jingu, l'ingresso è a due passi dall'uscita di Harajuku. Poi Takeshita-dori e Omotesando. A piedi o una fermata fino a Shibuya: pranzo, Crossing, shopping. Dopo pranzo passa dal Kabe Uranai, il muro della fortuna: per ¥999 ti dà 9 carte, anche in inglese, con missioni che ti portano in angoli poco turistici di Shibuya. Pomeriggio: Shibuya Sky al tramonto. Due fermate di Yamanote fino a Shinjuku per la sera: Omoide Yokocho e Kabukicho Tower per arcade e gaming.",
+    description: "Mattina presto: Meiji Jingu, l'ingresso è a due passi dall'uscita di Harajuku. Poi Takeshita-dori e Omotesando. A piedi o una fermata fino a Shibuya: pranzo, Crossing, shopping. Dopo pranzo passa dal Kabe Uranai, il muro della fortuna: per ¥999 ti dà 9 carte, anche in inglese, con missioni che ti portano in angoli poco turistici di Shibuya. Pomeriggio: Shibuya Sky al tramonto. Tre fermate di Yamanote fino a Shinjuku per la sera: Omoide Yokocho e Kabukicho Tower per arcade e gaming.",
     tips: "Tutto su una tratta di tre fermate della Yamanote, e Harajuku-Shibuya si fa anche a piedi in 20 minuti lungo Omotesando. Fai il Meiji Jingu per primo, verso le 8: è dentro una foresta e a quell'ora è quasi vuoto, mentre Takeshita-dori si riempie dalle 11. Prenota Shibuya Sky online per lo slot del tramonto, si esaurisce. Kabe Uranai: 1-12-24 Shibuya. Sali per Miyamasuzaka, gira a sinistra all'Excelsior Caffè e poi prendi la prima a destra: il muro è accanto al ristorante Center Beef. È aperto 24 ore e si paga solo senza contanti (Suica, carta o QR). Per rientrare in hotel: Yamanote da Shinjuku a Ueno (~25 min), poi una fermata di Hibiya fino a Iriya.",
     budget: "Shibuya Sky: ~€13 | Kabe Uranai: ¥999 (~€6) | Cena yakitori: ~€10-15" },
   { day: 4, data: "Mar 9 nov", city: "Tokyo", icon: "🐟", title: "Tokyo, linea Hibiya: Tsukiji → Ginza → teamLab",
@@ -95,16 +96,16 @@ const DAYS = [
     budget: "Treno: ~¥6.000 (~€37) | Kushikatsu e street food: ~€20-25" },
   { day: 20, data: "Gio 25 nov", city: "Osaka", icon: "🍁", title: "Minoo Park e Katsuo-ji: foliage sulle montagne",
     description: "Giornata fuori città sulle colline a nord. Mattina: bus fino a Katsuo-ji, il tempio dei daruma, con migliaia di bamboline rosse infilate in ogni fessura tra gli aceri. Pomeriggio: discesa a Minoo Park, tre chilometri di sentiero lungo il torrente fino alla cascata di 33 metri, tra centinaia di aceri. Specialità da provare lungo il percorso: il momiji tempura, foglie d'acero fritte nella pastella. Rientro a Umeda in serata.",
-    tips: "Il parco è gratuito, Katsuo-ji costa ~¥500. Minoo è a mezz'ora da Umeda con la linea Hankyu. Fai Katsuo-ji per primo, al mattino, quando sei fresco e i bus sono più comodi, poi scendi a Minoo con calma. Le montagne di Minoo colorano tra metà e fine novembre, e la zona della cascata raggiunge il picco proprio da fine novembre in avanti. È giovedì, quindi eviti la folla dei weekend. Se piove, scambia questa giornata con quella di domani.",
-    budget: "Hankyu A/R + bus: ~¥1.500 (~€9) | Katsuo-ji: ~¥500 (~€3)" },
+    tips: "Il parco è gratuito, Katsuo-ji costa ~¥500. Si arriva con la Midosuji fino a Minoh-Kayano e il bus 30, si torna con la Hankyu da Minoh. Fai Katsuo-ji per primo, al mattino, quando sei fresco e i bus sono più comodi, poi scendi a Minoo con calma. Le montagne di Minoo colorano tra metà e fine novembre, e la zona della cascata raggiunge il picco proprio da fine novembre in avanti. È giovedì, quindi eviti la folla dei weekend. Se piove, scambia questa giornata con quella di domani.",
+    budget: "Metro, bus, taxi e Hankyu: ~¥3.000 (~€17) | Katsuo-ji: ~¥500 (~€3)" },
   { day: 21, data: "Ven 26 nov", city: "Osaka", icon: "🎮", title: "Osaka locale: quartieri, otaku e ginkgo",
     description: "Mattina: Nakazakicho, vecchie case di legno sopravvissute ai bombardamenti e diventate caffè indipendenti e negozi vintage, a due passi da Umeda ma con l'aria di un paese. Poi Tenjinbashisuji, la galleria coperta più lunga del Giappone, 2,6 km dove Osaka fa la spesa. Pranzo lì. Pomeriggio: Den Den Town per figure, retro gaming e manga usati, poi tax-free shopping a Shinsaibashi scendendo lungo il viale Midosuji, coi ginkgo dorati. Sera: Hozenji Yokocho per la statua di Fudo Myoo ricoperta di muschio, poi cena d'addio a Dotonbori.",
     tips: "Il viale Midosuji è gratis e ci passi comunque: i ginkgo ingialliscono tra fine novembre e inizio dicembre, quindi il 26 dovrebbero essere già colorati. Den Den Town è meno turistica di Akihabara e si vede sui prezzi, soprattutto su Super Famicom, PC Engine e Neo Geo. Fai il tax-free oggi e non domani: serve il passaporto e vale sopra ¥5.500 per negozio. Don Quijote a Dotonbori è aperto 24h.",
     budget: "Metro: ~€5 | Shopping: variabile" },
   { day: 22, data: "Sab 27 nov", city: "Osaka", icon: "✈️", title: "Partenza da Osaka (KIX)",
-    description: "Il volo previsto (TK87) parte alle 22:45: lasci la valigia in hotel dopo il check-out delle 11 e hai la giornata libera a Osaka. L'Haruka Express collega Namba/Tennoji a KIX in circa 50 minuti, quindi parti dall'hotel verso le 19.",
+    description: "Il volo previsto (TK87) parte alle 22:45: lasci la valigia in hotel dopo il check-out delle 11 e hai la giornata libera a Osaka. Il Nankai collega Namba a KIX in 35-45 minuti, quindi parti dall'hotel verso le 19.",
     tips: "Calcola 3 ore di anticipo per un volo internazionale. A KIX trovi Kit-Kat nei gusti regionali, yatsuhashi di Kyoto e dolci del Kansai. Tieni la Suica per la prossima volta: resta valida 10 anni dall'ultimo utilizzo. Atterri a Bari domenica 28 alle 19:15, dopo lo scalo di 13 ore a Istanbul.",
-    budget: "Haruka Express: ~¥2.900 (~€18), o ~¥1.800 con lo sconto ICOCA&Haruka" },
+    budget: "Nankai Rapi:t: ~¥1.700 (~€10), Airport Express ~¥1.000" },
 ];
 
 // Costi del viaggio esclusi cibo, shopping e ingressi (quelli stanno nel tab Spese).
@@ -155,8 +156,8 @@ const TRANSFERS = [
   { g: "G13", tratta: "Kanazawa → Tsuruga → Kyoto", mezzo: "Shinkansen + Thunderbird", tempo: "~2h", yen: "¥6.500-7.710", eur: "~€40-47", nota: "Cambio a Tsuruga. Hokuriku One-way Ticket per stranieri: ¥6.500" },
   { g: "G17", tratta: "Kyoto → Kinosaki Onsen", mezzo: "LEX Kinosaki", tempo: "2h30", yen: "¥5.170-5.770", eur: "~€32-35", nota: "Solo 5 treni al giorno, tutti riservati. Prenota presto" },
   { g: "G19", tratta: "Kinosaki → Osaka", mezzo: "LEX Kounotori", tempo: "2h40", yen: "~¥6.000", eur: "~€37", nota: "Posti riservati" },
-  { g: "G20", tratta: "Umeda → Minoo / Katsuo-ji", mezzo: "Hankyu + bus, A/R", tempo: "30-60 min", yen: "~¥1.500", eur: "~€9", nota: "Nessuna prenotazione. Minoo Park è gratuito" },
-  { g: "G22", tratta: "Osaka → KIX", mezzo: "Haruka Express", tempo: "50 min", yen: "¥2.900", eur: "~€18", nota: "Sconto ICOCA&Haruka per stranieri: ~¥1.800" },
+  { g: "G20", tratta: "Shinsaibashi → Katsuo-ji → Minoo → Umeda", mezzo: "Midosuji + bus 30 + taxi + Hankyu", tempo: "giornata", yen: "~¥3.000", eur: "~€17", nota: "Bus 30 da Minoh-Kayano solo senza contanti. Taxi tempio-cascata ~¥1.500" },
+  { g: "G22", tratta: "Namba → KIX", mezzo: "Nankai Rapi:t", tempo: "35 min", yen: "~¥1.700", eur: "~€10", nota: "Airport Express Nankai senza supplemento: ~¥1.000, 45 min" },
 ];
 
 const PRENOTAZIONI = [
@@ -302,9 +303,21 @@ function BudgetSection() {
 }
 
 function LogisticsSection() {
-  const totale = 32 + 40 + 27 + 16 + 16 + 44 + 9 + 34 + 37 + 18;
+  const totale = 32 + 40 + 27 + 16 + 16 + 44 + 17 + 34 + 37 + 10;
   return (
     <div className="space-y-4">
+      <div className="bg-white rounded-xl shadow-sm p-5">
+        <h2 className="text-lg font-bold text-amber-900 mb-3">🧭 Come non perdersi nelle stazioni</h2>
+        <div className="space-y-3">
+          {GUIDA_STAZIONI.map(g => (
+            <div key={g.titolo}>
+              <h3 className="text-sm font-semibold text-red-700">{g.titolo}</h3>
+              <p className="text-sm text-gray-700 leading-relaxed">{g.testo}</p>
+            </div>
+          ))}
+        </div>
+        <p className="text-xs text-gray-500 mt-3">Mezzi e uscite giorno per giorno sono nella scheda Itinerario, sotto ogni giornata.</p>
+      </div>
       <div className="bg-white rounded-xl shadow-sm p-5">
         <h2 className="text-lg font-bold text-amber-900 mb-1">🚉 Trasferimenti: tempi e costi</h2>
         <p className="text-xs text-gray-500 mb-4">Tariffe indicative in classe ordinaria. Verifica su JR West Route Finder prima di prenotare: i prezzi cambiano.</p>
@@ -739,6 +752,34 @@ export default function JapanItinerary() {
                       <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Programma</h3>
                       <p className="text-gray-700 leading-relaxed">{current.description}</p>
                     </div>
+                    {DETTAGLI[current.day] && (
+                      <>
+                        <div>
+                          <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Ora per ora</h3>
+                          <ol className="border-l-2 border-red-200 ml-1 space-y-2">
+                            {DETTAGLI[current.day].orario.map(([ora, cosa]) => (
+                              <li key={ora + cosa} className="pl-3 relative">
+                                <span className="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-red-500" />
+                                <span className="text-xs font-bold text-red-700 mr-2">{ora}</span>
+                                <span className="text-sm text-gray-700">{cosa}</span>
+                              </li>
+                            ))}
+                          </ol>
+                        </div>
+                        <div className="bg-blue-50 rounded-lg p-4 border border-blue-100">
+                          <h3 className="text-xs font-semibold text-blue-700 uppercase tracking-wide mb-1">🚇 Come muoversi</h3>
+                          <ul className="list-disc pl-4 space-y-1 text-sm text-blue-900">
+                            {DETTAGLI[current.day].metro.map(t => <li key={t}>{t}</li>)}
+                          </ul>
+                        </div>
+                        <div className="bg-violet-50 rounded-lg p-4 border border-violet-100">
+                          <h3 className="text-xs font-semibold text-violet-700 uppercase tracking-wide mb-1">🧭 In stazione</h3>
+                          <ul className="list-disc pl-4 space-y-1 text-sm text-violet-900">
+                            {DETTAGLI[current.day].stazioni.map(t => <li key={t}>{t}</li>)}
+                          </ul>
+                        </div>
+                      </>
+                    )}
                     <div className="bg-amber-50 rounded-lg p-4 border border-amber-100">
                       <h3 className="text-xs font-semibold text-amber-700 uppercase tracking-wide mb-1">Da sapere</h3>
                       <p className="text-amber-900 text-sm leading-relaxed">{current.tips}</p>
