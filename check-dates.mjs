@@ -16,3 +16,12 @@ assert.equal(giorniA("2027-03-28", new Date(2027, 2, 27, 12)), 1); // cambio ora
 assert.equal(giorniA("2026-12-01", new Date(2026, 11, 1, 0, 1)), 0);
 assert.equal(giorniA("2026-11-30", new Date(2026, 11, 1)), -1);
 console.log("scadenze OK");
+
+// Self-check: hotel giusto per ogni notte
+const { hotelDelGiorno } = await import("./src/dettagli.js");
+assert.match(hotelDelGiorno(6)[1], /Vessel/);
+assert.match(hotelDelGiorno(7)[1], /Kuretakeso/);
+assert.match(hotelDelGiorno(13)[1], /Tabist/);
+assert.match(hotelDelGiorno(21)[1], /Arty/);
+assert.equal(hotelDelGiorno(22), undefined);
+console.log("hotel OK");

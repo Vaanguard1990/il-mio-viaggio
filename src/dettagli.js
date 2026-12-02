@@ -2,6 +2,7 @@
 // Chiave = numero del giorno in DAYS.
 export const DETTAGLI = {
   1: {
+    luoghi: ["Narita Airport Terminal 1", "Keisei Ueno Station", "Iriya Station Tokyo", "Uguisudani Station", "Yanaka Ginza", "Yanaka Cemetery"],
     orario: [
       ["08:40", "Atterraggio a Narita (volo TK50 previsto). Immigrazione e ritiro bagagli: conta un'ora."],
       ["09:45", "Prima di uscire dall'aeroporto: contanti al bancomat 7-Eleven e controllo della Suica."],
@@ -23,6 +24,7 @@ export const DETTAGLI = {
     ],
   },
   2: {
+    luoghi: ["Asakusa Station Ginza Line", "Kaminarimon", "Senso-ji", "Nakamise-dori", "Ueno Park", "Tokyo National Museum", "Ameyoko", "Akihabara Station", "Super Potato Akihabara", "Akihabara Radio Kaikan"],
     orario: [
       ["08:15", "Hibiya da Iriya a Ueno (1 fermata), poi linea Ginza fino ad Asakusa (3 fermate)."],
       ["08:45", "Kaminarimon, Senso-ji e Nakamise-dori. I negozi della via aprono tra le 9 e le 10."],
@@ -43,6 +45,7 @@ export const DETTAGLI = {
     ],
   },
   3: {
+    luoghi: ["Harajuku Station", "Meiji Jingu", "Takeshita Street", "Omotesando", "Shibuya Scramble Crossing", "Kabe Uranai Shibuya 1-12-24", "Shibuya Sky", "Shinjuku Station West Exit", "Omoide Yokocho", "Tokyu Kabukicho Tower"],
     orario: [
       ["07:30", "A piedi fino a Uguisudani, JR Yamanote direzione Ikebukuro/Shinjuku fino a Harajuku (~30 min, 13 fermate)."],
       ["08:00", "Meiji Jingu: è quasi vuoto a quest'ora. Conta un'ora e mezza."],
@@ -66,6 +69,7 @@ export const DETTAGLI = {
     ],
   },
   4: {
+    luoghi: ["Tsukiji Station", "Tsukiji Outer Market", "Ginza Station", "Ginza Six", "Kamiyacho Station", "teamLab Borderless Azabudai Hills", "Roppongi Station"],
     orario: [
       ["07:00", "Hibiya da Iriya a Tsukiji, diretta (~20 min)."],
       ["07:30", "Mercato esterno di Tsukiji: colazione a pezzi tra sushi, tamagoyaki e spiedini."],
@@ -85,6 +89,7 @@ export const DETTAGLI = {
     ],
   },
   5: {
+    luoghi: ["Kita-Senju Station", "Tobu-Nikko Station", "Shinkyo Bridge Nikko", "Rinnoji Temple", "Nikko Toshogu", "Futarasan Shrine", "Taiyuin Nikko"],
     orario: [
       ["06:45", "Hibiya da Iriya a Kita-Senju (3 fermate)."],
       ["07:10", "Treno Tobu da Kita-Senju a Tobu-Nikko (Limited Express ~1h40 con posto riservato, oppure treni rapidi più economici con cambio, ~2h)."],
@@ -104,6 +109,7 @@ export const DETTAGLI = {
     ],
   },
   6: {
+    luoghi: ["Nakano Station", "Nakano Broadway", "Mandarake Nakano", "Koenji Station", "Shimokitazawa Station", "Shinjuku Station Odakyu"],
     orario: [
       ["10:30", "Partenza con calma: a Nakano molti negozi aprono a mezzogiorno."],
       ["11:00", "Da Uguisudani Yamanote fino a Shinjuku, poi JR Chuo Rapid (arancione) fino a Nakano (1 fermata)."],
@@ -124,6 +130,7 @@ export const DETTAGLI = {
     ],
   },
   7: {
+    luoghi: ["Shinjuku Station", "Matsumoto Station", "Matsumoto Castle", "Nawate-dori Matsumoto", "Nakamachi-dori Matsumoto", "Matsumoto Bus Terminal", "Takayama Nohi Bus Center"],
     orario: [
       ["07:00", "Check-out. Da Uguisudani Yamanote fino a Shinjuku (~27 min)."],
       ["08:00", "Limited Express Azusa da Shinjuku a Matsumoto (~2h40, posto riservato)."],
@@ -143,6 +150,7 @@ export const DETTAGLI = {
     ],
   },
   8: {
+    luoghi: ["Miyagawa Morning Market", "Sanmachi Suji Takayama", "Takayama Jinya", "Jinya-mae Morning Market"],
     orario: [
       ["07:00", "Mercato di Miyagawa lungo il fiume, aperto fino a mezzogiorno."],
       ["09:00", "Sanmachi Suji: birrerie di sake con le sfere di cedro, street food di Hida beef."],
@@ -154,6 +162,7 @@ export const DETTAGLI = {
     stazioni: ["Per il centro storico usa l'uscita est della stazione di Takayama."],
   },
   9: {
+    luoghi: ["Hida Folk Village", "Takayama Festival Floats Exhibition Hall", "Higashiyama Walking Course Takayama", "Shiroyama Park Takayama"],
     orario: [
       ["09:00", "Bus Nohi dal Bus Center all'Hida Folk Village (~10 min), oppure 30 minuti a piedi."],
       ["11:30", "Rientro in centro, Museo Yatai Kaikan."],
@@ -168,6 +177,7 @@ export const DETTAGLI = {
     stazioni: ["Il Nohi Bus Center è attaccato alla stazione JR: biglietti e orari allo sportello."],
   },
   10: {
+    luoghi: ["Takayama Nohi Bus Center", "Shirakawago bus terminal", "Shiroyama Viewpoint Shirakawago", "Wada House Shirakawago", "Kanazawa Station East Exit Tsuzumi Gate", "Musashigatsuji bus stop Kanazawa", "Higashi Chaya District"],
     orario: [
       ["08:30", "Al Nohi Bus Center con lo zaino (la valigia è partita ieri sera col Takkyubin)."],
       ["08:50", "Bus Nohi per Shirakawago (~50 min, posto prenotato)."],
@@ -186,6 +196,7 @@ export const DETTAGLI = {
     ],
   },
   11: {
+    luoghi: ["Kenrokuen", "Kanazawa Castle Park", "Omicho Market", "Nagamachi Samurai District", "21st Century Museum of Contemporary Art Kanazawa"],
     orario: [
       ["08:00", "Kenrokuen all'apertura (a novembre apre alle 8). Bus o 20 minuti a piedi dall'hotel."],
       ["10:00", "Castello di Kanazawa e parco, attaccati al giardino."],
@@ -198,6 +209,7 @@ export const DETTAGLI = {
     stazioni: ["Le botteghe di Higashi Chaya chiudono verso le 17: il gelato alla foglia d'oro va preso entro il pomeriggio."],
   },
   12: {
+    luoghi: ["Myoryuji Ninja Temple", "Nishi Chaya District", "Hakuza Higashiyama Kanazawa", "D.T. Suzuki Museum", "Katamachi Kanazawa"],
     orario: [
       ["09:30", "Myoryuji, il Tempio Ninja, all'orario prenotato. Nishi Chaya è a 5 minuti."],
       ["12:00", "Pranzo a Omicho: il mercoledì alcuni banchi sono chiusi."],
@@ -209,6 +221,7 @@ export const DETTAGLI = {
     stazioni: ["Prepara lo zaino: domani hai un cambio treno con pochi minuti di margine."],
   },
   13: {
+    luoghi: ["Kanazawa Station", "Tsuruga Station", "Kyoto Station", "Gojo Station Kyoto", "Kiyomizu-Gojo Station", "Kiyomizu-dera", "Sannenzaka", "Ninenzaka", "Yasaka Shrine", "Gion Kyoto", "Pontocho"],
     orario: [
       ["10:00", "A piedi alla stazione di Kanazawa (~15 min) o in bus."],
       ["10:30", "Hokuriku Shinkansen fino a Tsuruga (~45 min), cambio, Thunderbird fino a Kyoto (~55 min)."],
@@ -228,6 +241,7 @@ export const DETTAGLI = {
     ],
   },
   14: {
+    luoghi: ["Kitaoji Station Bus Terminal", "Kinkaku-ji", "Ryoan-ji", "Nishiki Market", "Teramachi Shopping Street Kyoto", "Eikan-do Zenrin-ji", "Kodai-ji"],
     orario: [
       ["08:00", "Metro Karasuma da Gojo a Kitaoji (~10 min), poi bus 204 o 205 fino a Kinkakuji-michi (~15 min)."],
       ["09:00", "Kinkaku-ji all'apertura."],
@@ -244,6 +258,7 @@ export const DETTAGLI = {
     stazioni: ["A Kitaoji i bus partono dal terminal sopra la metro: segui 'Bus Terminal' e cerca la piattaforma del 204/205 direzione Kinkakuji."],
   },
   15: {
+    luoghi: ["Inari Station JR", "Fushimi Inari Taisha", "Tofukuji Station", "Tofuku-ji", "Kyoto Ramen Koji", "Saga-Arashiyama Station", "Tenryu-ji", "Arashiyama Bamboo Grove", "Togetsukyo Bridge"],
     orario: [
       ["05:30", "Primo treno: metro Karasuma da Gojo a Kyoto (1 fermata), poi JR Nara line fino a Inari (2 fermate). In alternativa taxi, ~15 min."],
       ["06:00", "Fushimi Inari: salita fino in cima e ritorno, ~2 ore."],
@@ -265,6 +280,7 @@ export const DETTAGLI = {
     ],
   },
   16: {
+    luoghi: ["Kyoto Station Hachijo Exit", "To-ji", "Keage Station", "Nanzen-ji", "Philosopher's Path", "Ginkaku-ji", "Byodo-in Uji", "Sanzen-in Ohara"],
     orario: [
       ["07:00", "Metro da Gojo a Kyoto, poi 15 minuti a piedi verso sud dall'uscita Hachijo fino al Toji."],
       ["07:30", "Kobo-ichi: giro dei banchi, colazione al mercato."],
@@ -280,6 +296,7 @@ export const DETTAGLI = {
     stazioni: ["L'uscita Hachijo (八条口) è sul lato sud di Kyoto Station, opposta alla torre di Kyoto."],
   },
   17: {
+    luoghi: ["Kyoto Station", "Kinosaki Onsen Station", "Otani River Kinosaki"],
     orario: [
       ["10:00", "Check-out. La valigia parte col Takkyubin verso l'hotel di Osaka, tu viaggi con lo zaino."],
       ["10:30", "Limited Express Kinosaki da Kyoto (~2h30). Controlla l'orario esatto: ci sono solo 5 treni al giorno."],
@@ -291,6 +308,7 @@ export const DETTAGLI = {
     stazioni: ["Kinosaki Onsen è una stazione piccola: esci, attraversi la piazza e sei sulla via principale."],
   },
   18: {
+    luoghi: ["Kinosaki Onsen Ropeway", "Onsenji Temple Kinosaki", "Ichinoyu Kinosaki", "Gosho-no-yu Kinosaki", "Kinosaki Onsen Station"],
     orario: [
       ["08:00", "Colazione in ryokan."],
       ["09:30", "Funivia del Monte Daishi, fermata a metà per il tempio Onsenji."],
@@ -302,6 +320,7 @@ export const DETTAGLI = {
     stazioni: ["Lo yumepa ricevuto al check-in si avvicina al lettore all'ingresso di ogni bagno."],
   },
   19: {
+    luoghi: ["Kinosaki Onsen Station", "Osaka Station", "Umeda Station Midosuji Line", "Shinsaibashi Station", "Dobutsuen-mae Station", "Shinsekai", "Tsutenkaku", "Nippombashi Station", "Dotonbori", "Glico Sign Osaka"],
     orario: [
       ["10:00", "Check-out."],
       ["10:30", "Limited Express Kounotori fino a Osaka (~2h40)."],
@@ -320,6 +339,7 @@ export const DETTAGLI = {
     ],
   },
   20: {
+    luoghi: ["Minoh-Kayano Station", "Katsuo-ji", "Minoo Falls", "Minoh Station Hankyu", "Ishibashi Handai-mae Station", "Osaka-umeda Station Hankyu"],
     orario: [
       ["08:30", "Midosuji da Shinsaibashi fino al capolinea Minoh-Kayano (~40 min). Prendi un treno con destinazione Minoh-Kayano: alcuni si fermano prima."],
       ["09:15", "Bus Hankyu n. 30 dalla fermata 8 fino a Katsuo-ji (~25 min, ¥800, solo pagamento senza contanti)."],
@@ -338,6 +358,7 @@ export const DETTAGLI = {
     ],
   },
   21: {
+    luoghi: ["Nakazakicho Osaka", "Tenjinbashisuji Shopping Street", "Tenjinbashisuji 6-chome Station", "Ebisucho Station", "Den Den Town", "Midosuji Avenue", "Hozenji Yokocho", "Dotonbori"],
     orario: [
       ["09:00", "Midosuji fino a Umeda, a piedi verso est fino a Nakazakicho (~15 min)."],
       ["09:30", "Nakazakicho: caffè e negozi vintage nelle case di legno."],
@@ -350,6 +371,7 @@ export const DETTAGLI = {
     stazioni: ["Nakazakicho ha anche una fermata della metro Tanimachi (viola, T), a una fermata da Higashi-Umeda."],
   },
   22: {
+    luoghi: ["Shinsaibashi Arty Inn", "Kuromon Market", "Namba Parks", "Nankai Namba Station", "Kansai International Airport Terminal 1"],
     orario: [
       ["11:00", "Check-out, valigia in deposito alla reception."],
       ["11:30", "Ultima giornata libera: Kuromon Market, ultimi acquisti, Namba Parks."],
@@ -366,6 +388,20 @@ export const DETTAGLI = {
     ],
   },
 };
+
+// Hotel per ogni notte: giorno (incluso) fino al quale si dorme lì.
+export const HOTEL = [
+  [6, "Vessel Inn Ueno Iriya Station", "Vessel Inn Ueno Iriya Station Tokyo"],
+  [9, "Hotel Kuretakeso Takayama Ekimae", "Hotel Kuretakeso Takayama Ekimae"],
+  [12, "Hotel Forza Kanazawa", "Hotel Forza Kanazawa"],
+  [16, "Tabist kiki HOTEL KYOTO Gojo Karasuma", "kiki HOTEL KYOTO Gojo Karasuma"],
+  [18, "Ryokan a Kinosaki (da prenotare)", "Kinosaki Onsen"],
+  [21, "Shinsaibashi Arty Inn", "Shinsaibashi Arty Inn Osaka"],
+];
+export const hotelDelGiorno = day => HOTEL.find(([fino]) => day <= fino);
+
+// Link a Google Maps per nome: sul telefono si apre l'app Maps.
+export const maps = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
 
 // Regole generali per orientarsi nelle stazioni giapponesi.
 export const GUIDA_STAZIONI = [

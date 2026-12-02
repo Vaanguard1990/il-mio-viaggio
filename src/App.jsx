@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { DETTAGLI, GUIDA_STAZIONI } from "./dettagli.js";
+import { DETTAGLI, GUIDA_STAZIONI, hotelDelGiorno, maps } from "./dettagli.js";
 
 // Salvataggio sul telefono: può fallire in modalità privata, quindi ogni accesso è protetto.
 function useStored(key, initial) {
@@ -765,6 +765,19 @@ export default function JapanItinerary() {
                               </li>
                             ))}
                           </ol>
+                        </div>
+                        <div>
+                          <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">📍 Su Google Maps</h3>
+                          <div className="flex flex-wrap gap-1.5">
+                            {hotelDelGiorno(current.day) && (
+                              <a href={maps(hotelDelGiorno(current.day)[2])} target="_blank" rel="noopener noreferrer"
+                                className="text-xs px-2.5 py-1.5 rounded-full bg-red-600 text-white">🏨 {hotelDelGiorno(current.day)[1]}</a>
+                            )}
+                            {DETTAGLI[current.day].luoghi.map(q => (
+                              <a key={q} href={maps(q)} target="_blank" rel="noopener noreferrer"
+                                className="text-xs px-2.5 py-1.5 rounded-full bg-white border border-red-200 text-red-700">{q}</a>
+                            ))}
+                          </div>
                         </div>
                         <div className="bg-blue-50 rounded-lg p-4 border border-blue-100">
                           <h3 className="text-xs font-semibold text-blue-700 uppercase tracking-wide mb-1">🚇 Come muoversi</h3>
