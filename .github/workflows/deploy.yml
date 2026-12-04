@@ -11,11 +11,8 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       # Il repo usa il formato SHA-256, che actions/checkout non supporta: clone diretto.
       - run: git clone --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" .
@@ -29,5 +26,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+  # Job separato: il deploy in coda all'upload a volte non trova ancora l'artifact.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
