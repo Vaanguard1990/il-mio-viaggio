@@ -20,7 +20,7 @@ export const DETTAGLI = {
     ],
     stazioni: [
       "Keisei-Ueno e la stazione JR Ueno sono due stazioni diverse, collegate da sottopassi. Non cercare lo Skyliner nella stazione JR.",
-      "Uguisudani (JR Yamanote) è a circa 5 minuti a piedi dall'hotel: per le giornate verso Harajuku, Shibuya e Shinjuku è più comoda della metro.",
+      "Uguisudani (JR Yamanote) è a circa 10 minuti a piedi dall'hotel: per Harajuku, Shibuya e Shinjuku evita il cambio a Ueno.",
     ],
   },
   2: {
@@ -391,13 +391,15 @@ export const DETTAGLI = {
 
 // Hotel per ogni notte: giorno (incluso) fino al quale si dorme lì.
 export const HOTEL = [
-  [6, "Vessel Inn Ueno Iriya Station", "Vessel Inn Ueno Iriya Station Tokyo"],
-  [9, "Hotel Kuretakeso Takayama Ekimae", "Hotel Kuretakeso Takayama Ekimae"],
-  [12, "Hotel Forza Kanazawa", "Hotel Forza Kanazawa"],
-  [16, "Tabist kiki HOTEL KYOTO Gojo Karasuma", "kiki HOTEL KYOTO Gojo Karasuma"],
-  [18, "Ryokan a Kinosaki (da prenotare)", "Kinosaki Onsen"],
-  [21, "Shinsaibashi Arty Inn", "Shinsaibashi Arty Inn Osaka"],
+  [6, "Vessel Inn Ueno Iriya Station", "Vessel Inn Ueno Iriya Station Tokyo", "03-5603-7411"],
+  [9, "Hotel Kuretakeso Takayama Ekimae", "Hotel Kuretakeso Takayama Ekimae", "0577-33-7111"],
+  [12, "Hotel Forza Kanazawa", "Hotel Forza Kanazawa", "076-222-7411"],
+  [16, "Tabist kiki HOTEL KYOTO Gojo Karasuma", "kiki HOTEL KYOTO Gojo Karasuma", "075-361-2500"],
+  [18, "Ryokan a Kinosaki (da prenotare)", "Kinosaki Onsen", ""],
+  [21, "Shinsaibashi Arty Inn", "Shinsaibashi Arty Inn Osaka", "06-6211-8100"],
 ];
+// Il 4° campo è il telefono nel formato giapponese; telJP lo rende chiamabile dall'estero.
+export const telJP = n => "+81" + n.replace(/\D/g, "").slice(1);
 export const hotelDelGiorno = day => HOTEL.find(([fino]) => day <= fino);
 
 // Link a Google Maps per nome: sul telefono si apre l'app Maps.
@@ -414,3 +416,21 @@ export const GUIDA_STAZIONI = [
   { titolo: "Orari da evitare", testo: "Dalle 7:30 alle 9:30 i treni di Tokyo e Osaka sono pieni: nei giorni feriali parti dopo. Le carrozze rosa con 'Women Only' sono riservate alle donne nelle ore di punta. Gli ultimi treni partono intorno a mezzanotte." },
   { titolo: "Se ti perdi", testo: "Ogni stazione ha una mappa vicino ai tornelli e un ufficio informazioni. In alternativa torna in superficie e riparti da Google Maps: sotto terra il GPS spesso sbaglia." },
 ];
+
+// Numeri da avere sottomano. tel: in formato internazionale, così funziona anche con la SIM italiana.
+export const NUMERI_UTILI = [
+  ["Polizia", "110", "110"],
+  ["Ambulanza e vigili del fuoco", "119", "119"],
+  ["Polizia di Tokyo in inglese, 24h", "03-3501-0110", "+81335010110"],
+  ["Japan Visitor Hotline (JNTO), 24h, in inglese", "050-3816-2787", "+815038162787"],
+  ["Consulto medico non urgente (solo in alcune città, con la SIM italiana può non funzionare)", "#7119", "#7119"],
+  ["Ambasciata d'Italia a Tokyo", "03-3453-5291", "+81334535291"],
+  ["Ambasciata, cellulare per emergenze", "090-3908-1006", "+819039081006"],
+  ["Consolato Generale d'Italia a Osaka", "06-4706-5820", "+81647065820"],
+];
+
+// Coordinate per il meteo, per città dell'itinerario.
+export const COORD = {
+  Tokyo: [35.68, 139.77], Nikko: [36.75, 139.6], Matsumoto: [36.24, 137.97], Takayama: [36.14, 137.25],
+  Kanazawa: [36.56, 136.66], Kyoto: [35.0, 135.76], Kinosaki: [35.62, 134.81], Osaka: [34.67, 135.5],
+};

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { DETTAGLI, GUIDA_STAZIONI, hotelDelGiorno, maps } from "./dettagli.js";
+import { DETTAGLI, GUIDA_STAZIONI, hotelDelGiorno, maps, telJP } from "./dettagli.js";
+import { Meteo, useCambio, Convertitore, Biglietti, NumeriUtili } from "./extra.jsx";
 
 // Salvataggio sul telefono: può fallire in modalità privata, quindi ogni accesso è protetto.
 function useStored(key, initial) {
@@ -28,7 +29,7 @@ const DAYS = [
     budget: "Metro: ~€4-6 | Street food e pranzo: ~€20" },
   { day: 3, data: "Lun 8 nov", city: "Tokyo", icon: "🌆", title: "Tokyo, asse ovest: Meiji Jingu → Shibuya → Shinjuku",
     description: "Mattina presto: Meiji Jingu, l'ingresso è a due passi dall'uscita di Harajuku. Poi Takeshita-dori e Omotesando. A piedi o una fermata fino a Shibuya: pranzo, Crossing, shopping. Dopo pranzo passa dal Kabe Uranai, il muro della fortuna: per ¥999 ti dà 9 carte, anche in inglese, con missioni che ti portano in angoli poco turistici di Shibuya. Pomeriggio: Shibuya Sky al tramonto. Tre fermate di Yamanote fino a Shinjuku per la sera: Omoide Yokocho e Kabukicho Tower per arcade e gaming.",
-    tips: "Tutto su una tratta di tre fermate della Yamanote, e Harajuku-Shibuya si fa anche a piedi in 20 minuti lungo Omotesando. Fai il Meiji Jingu per primo, verso le 8: è dentro una foresta e a quell'ora è quasi vuoto, mentre Takeshita-dori si riempie dalle 11. Prenota Shibuya Sky online per lo slot del tramonto, si esaurisce. Kabe Uranai: 1-12-24 Shibuya. Sali per Miyamasuzaka, gira a sinistra all'Excelsior Caffè e poi prendi la prima a destra: il muro è accanto al ristorante Center Beef. È aperto 24 ore e si paga solo senza contanti (Suica, carta o QR). Per rientrare in hotel: Yamanote da Shinjuku a Uguisudani (~27 min), poi 5 minuti a piedi.",
+    tips: "Tutto su una tratta di tre fermate della Yamanote, e Harajuku-Shibuya si fa anche a piedi in 20 minuti lungo Omotesando. Fai il Meiji Jingu per primo, verso le 8: è dentro una foresta e a quell'ora è quasi vuoto, mentre Takeshita-dori si riempie dalle 11. Prenota Shibuya Sky online per lo slot del tramonto, si esaurisce. Kabe Uranai: 1-12-24 Shibuya. Sali per Miyamasuzaka, gira a sinistra all'Excelsior Caffè e poi prendi la prima a destra: il muro è accanto al ristorante Center Beef. È aperto 24 ore e si paga solo senza contanti (Suica, carta o QR). Per rientrare in hotel: Yamanote da Shinjuku a Uguisudani (~27 min), poi una decina di minuti a piedi.",
     budget: "Shibuya Sky: ~€13 | Kabe Uranai: ¥999 (~€6) | Cena yakitori: ~€10-15" },
   { day: 4, data: "Mar 9 nov", city: "Tokyo", icon: "🐟", title: "Tokyo, linea Hibiya: Tsukiji → Ginza → teamLab",
     description: "Mattina presto: mercato esterno di Tsukiji per colazione, sushi, tamagoyaki e street food. Due fermate di Hibiya (o venti minuti a piedi) fino a Ginza: passeggiata e grandi magazzini. Pomeriggio: ancora Hibiya fino a Kamiyacho per teamLab Borderless, dentro Azabudai Hills. Sera libera: Roppongi è lì accanto, oppure rientro in zona hotel.",
@@ -169,6 +170,11 @@ const SCADENZE = [
   { data: "2026-12-07", testo: "Volo: apre la vendita del ritorno del 27/11, prenota il multi-città Turkish con Revolut" },
   { data: "2026-12-13", testo: "Heymondo: ultimo giorno per recedere senza penali (fine polizza da spostare al 28/11)" },
   { data: "2027-07-01", testo: "Kinosaki: iniziano a uscire le camere per il 22→24/11, prenota appena disponibili" },
+  { data: "2027-10-12", testo: "Aprono le prenotazioni per il 12/11: Azusa Shinjuku → Matsumoto (JR-EAST, alle 10 giapponesi = 3:00 in Italia) e bus Matsumoto → Takayama" },
+  { data: "2027-10-15", testo: "Aprono i bus Nohi del 15/11: Takayama → Shirakawago e Shirakawago → Kanazawa (due biglietti separati)" },
+  { data: "2027-10-18", testo: "Apre la vendita per il 18/11: Hokuriku One-way Ticket Kanazawa → Kyoto (JR-WEST, alle 10 giapponesi = 3:00 in Italia)" },
+  { data: "2027-10-22", testo: "Apre la vendita del LEX Kinosaki del 22/11 (JR-WEST, alle 10 giapponesi = 3:00 in Italia): solo 5 treni al giorno" },
+  { data: "2027-10-24", testo: "Apre il Kounotori del 24/11 (JR-WEST, 3:00 in Italia). Alle 17:00 italiane escono i biglietti Shibuya Sky dell'8/11: il tramonto va esaurito in pochi minuti" },
   { data: "2027-11-04", testo: "Vessel Inn Tokyo: ultimo giorno di cancellazione gratuita" },
   { data: "2027-11-09", testo: "Kuretakeso Takayama: ultimo giorno di cancellazione gratuita" },
   { data: "2027-11-14", testo: "Tabist kiki Kyoto: addebito di ¥53.907 (~€309) su Revolut" },
@@ -415,6 +421,8 @@ function TipsSection() {
       text: "Novembre: 8-17°C in pianura, sotto i 5°C la sera a Takayama e Kanazawa. Vestiti a strati, giacca calda, scarpe già rodate (farai 15-25.000 passi al giorno). Ombrello pieghevole, adattatore tipo A, un asciugamano piccolo per gli onsen." },
   ];
   return (
+    <div className="space-y-4">
+    <NumeriUtili />
     <div className="bg-white rounded-[20px] p-5">
       <h2 className="text-lg font-bold text-amber-900 mb-4">Consigli pratici</h2>
       <div className="space-y-4">
@@ -425,6 +433,7 @@ function TipsSection() {
           </div>
         ))}
       </div>
+    </div>
     </div>
   );
 }
@@ -515,17 +524,25 @@ function ChecklistSection() {
   );
 }
 
+// Ultimo treno: orari indicativi, quelli veri li dà Maps (in Indicazioni, "Ora di partenza" → "Ultimo").
+const RIENTRO = {
+  Tokyo: "Gli ultimi treni partono tra mezzanotte e l'una circa, dipende dalla linea. Dopo le 23 apri il pulsante qui sotto e in Maps scegli \"Ultimo\" negli orari di partenza.",
+  Kyoto: "La metro Karasuma chiude intorno alle 23:30. Da Gion e Shijo all'hotel sono comunque 20-25 minuti a piedi.",
+  Osaka: "Da Dotonbori e Namba all'hotel si va a piedi in 5-10 minuti: nessun problema di orari.",
+  Kanazawa: "Dalla stazione e da Omicho all'hotel si va a piedi. I bus della sera passano di rado: dopo cena controlla l'ultimo prima di allontanarti.",
+  Takayama: "Il centro è tutto a piedi: dall'hotel a Sanmachi sono 10 minuti.",
+};
+
 const CATEGORIE = ["🍜 Cibo", "🚃 Trasporti", "⛩️ Ingressi", "🛍️ Shopping", "🏨 Alloggio e tasse", "📦 Altro"];
 const BUDGET_IN_LOCO = 1500;
 
-function todayISO() {
-  const d = new Date();
+function todayISO(d = new Date()) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
 function ExpensesSection() {
   const [spese, setSpese] = useStored("gp-spese", []);
-  const [cambio, setCambio] = useStored("gp-cambio", 170);
+  const { cambio, info, aggiorna, impostaManuale } = useCambio();
   const [form, setForm] = useState({ importo: "", valuta: "JPY", categoria: CATEGORIE[0], nota: "", data: todayISO() });
   const eur = s => (s.valuta === "EUR" ? s.importo : s.importo / cambio);
   const fmtE = n => `€${n.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
@@ -552,6 +569,7 @@ function ExpensesSection() {
 
   return (
     <div className="space-y-4">
+      <Convertitore cambio={cambio} info={info} aggiorna={aggiorna} />
       <form onSubmit={add} className="bg-white rounded-[20px] p-5 space-y-3">
         <h2 className="text-lg font-bold text-amber-900">Nuova spesa</h2>
         <div className="flex gap-2">
@@ -589,7 +607,7 @@ function ExpensesSection() {
           <h2 className="text-[13px] font-semibold tracking-wider uppercase text-blue-200 m-0">Speso finora</h2>
           <label className="text-xs text-blue-200 flex items-center gap-1">
             1 € = ¥
-            <input inputMode="decimal" value={cambio} onChange={e => setCambio(parseFloat(e.target.value.replace(",", ".")) || 1)}
+            <input inputMode="decimal" value={cambio} onChange={e => impostaManuale(parseFloat(e.target.value.replace(",", ".")) || 1)}
               aria-label="Cambio euro-yen" className="w-16 border border-blue-600 bg-blue-800 text-amber-50 rounded px-1 py-0.5 text-right" />
           </label>
         </div>
@@ -646,6 +664,8 @@ export default function JapanItinerary() {
   const current = DAYS[activeDay];
   const D = DETTAGLI[current.day];
   const hotel = hotelDelGiorno(current.day);
+  const isoGiorno = todayISO(new Date(2027, 10, 6 + activeDay));
+  const domani = DAYS[todayIdx + 1];
   useEffect(() => {
     try { document.getElementById("day-" + activeDay)?.scrollIntoView({ inline: "center", block: "nearest" }); } catch {}
   }, [activeDay, activeTab]);
@@ -691,6 +711,18 @@ export default function JapanItinerary() {
 
       <main className="max-w-2xl mx-auto px-4">
         <AvvisiScadenze />
+        {domani && activeTab === "itinerario" && (
+          <section className="mt-3 bg-white rounded-[20px] p-[18px] border-l-4 border-red-600">
+            <h2 className={`${label} m-0 mb-1`}>Domani · {domani.data}</h2>
+            <p className="m-0 text-[15px] font-semibold">{domani.title}</p>
+            {DETTAGLI[domani.day]?.orario[0] && (
+              <p className="m-0 mt-1 text-[15px]">Si parte alle {DETTAGLI[domani.day].orario[0][0]}: {DETTAGLI[domani.day].orario[0][1]}</p>
+            )}
+            {hotelDelGiorno(domani.day) !== hotelDelGiorno(domani.day - 1) && (
+              <p className="m-0 mt-1 text-[15px] text-red-700 font-medium">Cambio hotel: prepara la valigia stasera.</p>
+            )}
+          </section>
+        )}
         <div className="mt-3">
           {activeTab === "itinerario" && (
             <div className="space-y-4">
@@ -706,7 +738,12 @@ export default function JapanItinerary() {
                     {hotel[1]}
                   </a>
                 )}
+                {hotel?.[3] && (
+                  <a href={`tel:${telJP(hotel[3])}`} className="mt-3 ml-2 inline-flex items-center min-h-[36px] px-3 rounded-full bg-white border border-amber-200 text-[13px] font-semibold text-red-700">Chiama</a>
+                )}
               </section>
+
+              <Meteo city={current.city} iso={isoGiorno} />
 
               {D && (
                 <section className={card}>
@@ -725,6 +762,8 @@ export default function JapanItinerary() {
                   </ol>
                 </section>
               )}
+
+              <Biglietti day={current.day} />
 
               {D && (
                 <section className={card}>
@@ -756,6 +795,15 @@ export default function JapanItinerary() {
                       </a>
                     ))}
                   </div>
+                </section>
+              )}
+
+              {hotel?.[3] && (
+                <section className={card}>
+                  <h2 className={`${label} m-0 mb-2`}>Rientro in hotel</h2>
+                  {RIENTRO[current.city] && <p className="m-0 mb-3 text-[15px] leading-relaxed">{RIENTRO[current.city]}</p>}
+                  <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(hotel[2])}&travelmode=transit`} target="_blank" rel="noopener noreferrer"
+                    className="inline-flex items-center min-h-[44px] px-4 rounded-xl bg-red-600 text-white text-[15px] font-semibold">Portami in hotel con i mezzi</a>
                 </section>
               )}
 

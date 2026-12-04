@@ -25,3 +25,7 @@ assert.match(hotelDelGiorno(13)[1], /Tabist/);
 assert.match(hotelDelGiorno(21)[1], /Arty/);
 assert.equal(hotelDelGiorno(22), undefined);
 console.log("hotel OK");
+
+import { telJP, HOTEL as H2 } from "./src/dettagli.js";
+console.assert(telJP("06-6211-8100") === "+81662118100" && telJP("0577-33-7111") === "+81577337111", "telJP");
+console.log(H2.filter(h => h[3]).every(h => /^0\d{1,4}-\d{1,4}-\d{4}$/.test(h[3])) ? "telefoni OK" : "telefoni KO");
