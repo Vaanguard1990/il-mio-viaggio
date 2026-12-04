@@ -127,26 +127,6 @@ const COSTI_IN_LOCO = [
   { voce: "eSIM", dettaglio: "20-25 giorni di dati", eur: 20, stato: "previsto" },
 ];
 
-const ROUTE = [
-  { city: "Tokyo", days: "5gg + Nikko", color: "bg-rose-500" },
-  { city: "Takayama", days: "3gg", color: "bg-cyan-600" },
-  { city: "Kanazawa", days: "3gg", color: "bg-blue-600" },
-  { city: "Kyoto", days: "5gg", color: "bg-amber-600" },
-  { city: "Kinosaki", days: "2gg", color: "bg-sky-500" },
-  { city: "Osaka", days: "4gg", color: "bg-purple-600" },
-];
-
-const cityColorMap = {
-  Tokyo: { bg: "from-rose-500 to-rose-600", dot: "bg-rose-500" },
-  Nikko: { bg: "from-emerald-600 to-emerald-700", dot: "bg-emerald-600" },
-  Matsumoto: { bg: "from-indigo-500 to-indigo-600", dot: "bg-indigo-500" },
-  Takayama: { bg: "from-cyan-600 to-cyan-700", dot: "bg-cyan-600" },
-  Kanazawa: { bg: "from-blue-600 to-blue-700", dot: "bg-blue-600" },
-  Kyoto: { bg: "from-amber-600 to-amber-700", dot: "bg-amber-600" },
-  Kinosaki: { bg: "from-sky-500 to-sky-600", dot: "bg-sky-500" },
-  Osaka: { bg: "from-purple-600 to-purple-700", dot: "bg-purple-600" },
-};
-
 const TRANSFERS = [
   { g: "G5", tratta: "Tokyo → Nikko → Tokyo", mezzo: "Tobu/JR, A/R", tempo: "2h a tratta", yen: "¥5.800", eur: "~€35", nota: "Gita in giornata, parti alle 7-8" },
   { g: "G7", tratta: "Shinjuku → Matsumoto", mezzo: "LEX Azusa", tempo: "2h40", yen: "¥6.620", eur: "~€40", nota: "Posto riservato consigliato" },
@@ -212,7 +192,7 @@ function AvvisiScadenze() {
   if (!vicine.length) return null;
   return (
     <div role="alert" className="mt-4 bg-red-50 border border-red-200 rounded-xl p-4">
-      <h2 className="text-sm font-bold text-red-800 mb-2">🔔 Scadenze in arrivo</h2>
+      <h2 className="text-sm font-bold text-red-800 mb-2">Scadenze in arrivo</h2>
       {vicine.map(s => (
         <div key={s.data + s.testo} className="text-sm text-red-900 py-1">
           <span className="font-semibold">{quando(giorniA(s.data))}</span> ({dataIt(s.data)}) · {s.testo}
@@ -224,8 +204,8 @@ function AvvisiScadenze() {
 
 function ElencoScadenze() {
   return (
-    <div className="bg-white rounded-xl shadow-sm p-5">
-      <h2 className="text-lg font-bold text-amber-900 mb-1">🔔 Scadenze</h2>
+    <div className="bg-white rounded-[20px] p-5">
+      <h2 className="text-lg font-bold text-amber-900 mb-1">Scadenze</h2>
       <p className="text-xs text-gray-500 mb-3">Nei 30 giorni prima compaiono anche in cima all'app.</p>
       {SCADENZE.map(s => {
         const g = giorniA(s.data);
@@ -253,7 +233,7 @@ function TabellaCosti({ titolo, sottotitolo, righe, budget }) {
   const somma = stato => righe.filter(r => !stato || r.stato === stato).reduce((t, r) => t + r.eur, 0);
   const totale = somma();
   return (
-    <div className="bg-white rounded-xl shadow-sm p-5">
+    <div className="bg-white rounded-[20px] p-5">
       <h2 className="text-lg font-bold text-amber-900 mb-1">{titolo}</h2>
       <p className="text-xs text-gray-500 mb-3">{sottotitolo}</p>
       {righe.map(r => (
@@ -289,10 +269,10 @@ function BudgetSection() {
   return (
     <div className="space-y-4">
       <ElencoScadenze />
-      <TabellaCosti titolo="🏨 Prenotazioni e volo" budget={3500}
+      <TabellaCosti titolo="Prenotazioni e volo" budget={3500}
         sottotitolo="Quello che si prenota da casa, pagato con Revolut. Gli importi in yen sono convertiti al cambio dell'addebito o stimati."
         righe={COSTI_PRENOTAZIONI} />
-      <TabellaCosti titolo="🚃 Da pagare in loco"
+      <TabellaCosti titolo="Da pagare in loco"
         sottotitolo="Spostamenti e tasse pagati con i contanti portati in viaggio (€1.500, insieme a cibo, shopping e ingressi)."
         righe={COSTI_IN_LOCO} />
       <div className="bg-blue-50 rounded-xl p-4 border border-blue-100 text-xs text-blue-800">
@@ -306,8 +286,8 @@ function LogisticsSection() {
   const totale = 32 + 40 + 27 + 16 + 16 + 44 + 17 + 34 + 37 + 10;
   return (
     <div className="space-y-4">
-      <div className="bg-white rounded-xl shadow-sm p-5">
-        <h2 className="text-lg font-bold text-amber-900 mb-3">🧭 Come non perdersi nelle stazioni</h2>
+      <div className="bg-white rounded-[20px] p-5">
+        <h2 className="text-lg font-bold text-amber-900 mb-3">Come non perdersi nelle stazioni</h2>
         <div className="space-y-3">
           {GUIDA_STAZIONI.map(g => (
             <div key={g.titolo}>
@@ -318,8 +298,8 @@ function LogisticsSection() {
         </div>
         <p className="text-xs text-gray-500 mt-3">Mezzi e uscite giorno per giorno sono nella scheda Itinerario, sotto ogni giornata.</p>
       </div>
-      <div className="bg-white rounded-xl shadow-sm p-5">
-        <h2 className="text-lg font-bold text-amber-900 mb-1">🚉 Trasferimenti: tempi e costi</h2>
+      <div className="bg-white rounded-[20px] p-5">
+        <h2 className="text-lg font-bold text-amber-900 mb-1">Trasferimenti: tempi e costi</h2>
         <p className="text-xs text-gray-500 mb-4">Tariffe indicative in classe ordinaria. Verifica su JR West Route Finder prima di prenotare: i prezzi cambiano.</p>
         <div className="overflow-x-auto">
           <table className="w-full text-sm border-collapse">
@@ -357,8 +337,8 @@ function LogisticsSection() {
           <strong>Niente JR Pass:</strong> con questo itinerario i biglietti singoli costano molto meno del pass, che dopo l'aumento del 2023 conviene solo a chi fa tratte lunghe e frequenti. Usa smart-EX per gli Shinkansen e la Suica per i treni locali.
         </div>
       </div>
-      <div className="bg-white rounded-xl shadow-sm p-5">
-        <h2 className="text-lg font-bold text-amber-900 mb-1">🧾 Tasse di soggiorno</h2>
+      <div className="bg-white rounded-[20px] p-5">
+        <h2 className="text-lg font-bold text-amber-900 mb-1">Tasse di soggiorno</h2>
         <p className="text-xs text-gray-500 mb-4">Per persona, per notte, calcolate sul solo prezzo della camera (esclusi pasti e IVA). Si pagano in loco al check-in o check-out, non sono incluse nelle prenotazioni online.</p>
         <div className="overflow-x-auto">
           <table className="w-full text-sm border-collapse">
@@ -393,8 +373,8 @@ function LogisticsSection() {
           <strong>Da sapere:</strong> tieni contanti da parte, perché i ryokan piccoli spesso accettano solo cash per la voce tassa. Nel 2026 le tasse di soggiorno erano attive in una diciassettina di località e altre sono in arrivo: ricontrolla qualche mese prima di partire.
         </div>
       </div>
-      <div className="bg-white rounded-xl shadow-sm p-5">
-        <h2 className="text-lg font-bold text-amber-900 mb-3">📌 Scaletta prenotazioni</h2>
+      <div className="bg-white rounded-[20px] p-5">
+        <h2 className="text-lg font-bold text-amber-900 mb-3">Scaletta prenotazioni</h2>
         <div className="space-y-2">
           {PRENOTAZIONI.map((p, i) => (
             <div key={i} className="flex gap-3 items-start border-b border-amber-50 pb-2">
@@ -435,8 +415,8 @@ function TipsSection() {
       text: "Novembre: 8-17°C in pianura, sotto i 5°C la sera a Takayama e Kanazawa. Vestiti a strati, giacca calda, scarpe già rodate (farai 15-25.000 passi al giorno). Ombrello pieghevole, adattatore tipo A, un asciugamano piccolo per gli onsen." },
   ];
   return (
-    <div className="bg-white rounded-xl shadow-sm p-5">
-      <h2 className="text-lg font-bold text-amber-900 mb-4">💡 Consigli pratici</h2>
+    <div className="bg-white rounded-[20px] p-5">
+      <h2 className="text-lg font-bold text-amber-900 mb-4">Consigli pratici</h2>
       <div className="space-y-4">
         {tips.map((t, i) => (
           <div key={i}>
@@ -450,7 +430,7 @@ function TipsSection() {
 }
 
 const CHECKLIST = [
-  { group: "📌 Da prenotare", items: [
+  { group: "Da prenotare", items: [
     "Volo Turkish multi-città Bari → Tokyo 5/11, Kansai → Bari 27/11 (pagare con Revolut)",
     "Heymondo: spostare la fine della polizza al 28/11",
     "Ryokan a Kinosaki 22→24/11 (budget €500)",
@@ -462,7 +442,7 @@ const CHECKLIST = [
     "teamLab Borderless (9/11)",
     "Tempio Ninja a Kanazawa, per telefono (17/11)",
   ]},
-  { group: "🛂 Prima di partire", items: [
+  { group: "Prima di partire", items: [
     "Passaporto valido",
     "Visit Japan Web compilato",
     "eSIM comprata e installata",
@@ -472,7 +452,7 @@ const CHECKLIST = [
     "Piano Revolut Metal attivo",
     "Contanti: ¥20.000 da avere subito",
   ]},
-  { group: "🎒 Valigia", items: [
+  { group: "Valigia", items: [
     "Adattatore presa tipo A",
     "Giacca calda e vestiti a strati",
     "Scarpe già rodate",
@@ -489,7 +469,7 @@ function ChecklistSection() {
   const [done, setDone] = useStored("gp-check-done", {});
   const [custom, setCustom] = useStored("gp-check-custom", []);
   const [text, setText] = useState("");
-  const groups = [...CHECKLIST, { group: "✏️ Aggiunte da te", items: custom }];
+  const groups = [...CHECKLIST, { group: "Aggiunte da te", items: custom }];
   const all = groups.flatMap(g => g.items);
   const count = all.filter(t => done[t]).length;
   const toggle = t => setDone({ ...done, [t]: !done[t] });
@@ -502,9 +482,9 @@ function ChecklistSection() {
   const remove = t => { setCustom(custom.filter(c => c !== t)); const { [t]: _, ...rest } = done; setDone(rest); };
 
   return (
-    <div className="bg-white rounded-xl shadow-sm p-5">
+    <div className="bg-white rounded-[20px] p-5">
       <div className="flex items-baseline justify-between mb-1">
-        <h2 className="text-lg font-bold text-amber-900">✅ Checklist</h2>
+        <h2 className="text-lg font-bold text-amber-900">Checklist</h2>
         <span className="text-sm text-gray-500">{count}/{all.length}</span>
       </div>
       <div className="h-2 bg-amber-100 rounded-full overflow-hidden mb-4">
@@ -572,8 +552,8 @@ function ExpensesSection() {
 
   return (
     <div className="space-y-4">
-      <form onSubmit={add} className="bg-white rounded-xl shadow-sm p-5 space-y-3">
-        <h2 className="text-lg font-bold text-amber-900">🧾 Nuova spesa</h2>
+      <form onSubmit={add} className="bg-white rounded-[20px] p-5 space-y-3">
+        <h2 className="text-lg font-bold text-amber-900">Nuova spesa</h2>
         <div className="flex gap-2">
           <input inputMode="decimal" value={form.importo} onChange={e => setForm({ ...form, importo: e.target.value })}
             placeholder="Importo" aria-label="Importo"
@@ -591,7 +571,7 @@ function ExpensesSection() {
           {CATEGORIE.map(c => (
             <button type="button" key={c} onClick={() => setForm({ ...form, categoria: c })}
               className={`text-xs px-2.5 py-1.5 rounded-full border ${form.categoria === c ? "bg-red-600 text-white border-red-600" : "bg-white text-gray-700 border-amber-200"}`}>
-              {c}
+              {c.replace(/^\S+\s/, "")}
             </button>
           ))}
         </div>
@@ -604,43 +584,43 @@ function ExpensesSection() {
         <button className="w-full bg-red-600 text-white rounded-lg py-2.5 font-medium">Aggiungi spesa</button>
       </form>
 
-      <div className="bg-white rounded-xl shadow-sm p-5">
+      <div className="bg-blue-900 text-amber-50 rounded-[20px] p-5">
         <div className="flex items-baseline justify-between">
-          <h2 className="text-lg font-bold text-amber-900">📊 Totale</h2>
-          <label className="text-xs text-gray-500 flex items-center gap-1">
+          <h2 className="text-[13px] font-semibold tracking-wider uppercase text-blue-200 m-0">Speso finora</h2>
+          <label className="text-xs text-blue-200 flex items-center gap-1">
             1 € = ¥
             <input inputMode="decimal" value={cambio} onChange={e => setCambio(parseFloat(e.target.value.replace(",", ".")) || 1)}
-              aria-label="Cambio euro-yen" className="w-16 border border-amber-200 rounded px-1 py-0.5 text-right" />
+              aria-label="Cambio euro-yen" className="w-16 border border-blue-600 bg-blue-800 text-amber-50 rounded px-1 py-0.5 text-right" />
           </label>
         </div>
-        <div className="text-3xl font-bold text-amber-800 mt-2">{fmtE(totale)}</div>
-        <div className="text-xs text-gray-500">{fmtY(totale * cambio)} · {giorni ? `media ${fmtE(totale / giorni)} al giorno` : "nessuna spesa ancora"}</div>
-        <div className="h-2 bg-amber-100 rounded-full overflow-hidden mt-3">
-          <div className={`h-full ${totale > BUDGET_IN_LOCO ? "bg-orange-500" : "bg-green-600"}`} style={{ width: `${Math.min(100, (totale / BUDGET_IN_LOCO) * 100)}%` }} />
+        <div className="text-[40px] leading-tight font-bold font-display mt-2">{fmtE(totale)}</div>
+        <div className="text-xs text-blue-200">{fmtY(totale * cambio)} · {giorni ? `media ${fmtE(totale / giorni)} al giorno` : "nessuna spesa ancora"}</div>
+        <div className="h-2 bg-blue-600 rounded-full overflow-hidden mt-3">
+          <div className={`h-full rounded-full ${totale > BUDGET_IN_LOCO ? "bg-orange-400" : "bg-red-200"}`} style={{ width: `${Math.min(100, (totale / BUDGET_IN_LOCO) * 100)}%` }} />
         </div>
-        <div className="text-xs text-gray-500 mt-1">
+        <div className="text-xs text-blue-200 mt-1">
           {totale <= BUDGET_IN_LOCO ? `Restano ${fmtE(BUDGET_IN_LOCO - totale)} dei €${BUDGET_IN_LOCO} portati per il viaggio` : `Sforato di ${fmtE(totale - BUDGET_IN_LOCO)}`}
         </div>
         <div className="mt-4 space-y-1">
           {CATEGORIE.map(c => {
             const t = spese.filter(s => s.categoria === c).reduce((x, s) => x + eur(s), 0);
             return t > 0 && (
-              <div key={c} className="flex justify-between text-sm"><span className="text-gray-700">{c}</span><span className="font-medium text-gray-800">{fmtE(t)}</span></div>
+              <div key={c} className="flex justify-between text-sm"><span className="text-blue-200">{c.replace(/^\S+\s/, "")}</span><span className="font-medium">{fmtE(t)}</span></div>
             );
           })}
         </div>
       </div>
 
       {spese.length > 0 && (
-        <div className="bg-white rounded-xl shadow-sm p-5">
+        <div className="bg-white rounded-[20px] p-5">
           <div className="flex items-baseline justify-between mb-2">
-            <h2 className="text-lg font-bold text-amber-900">📝 Elenco</h2>
+            <h2 className="text-lg font-bold text-amber-900">Elenco</h2>
             <button onClick={esporta} className="text-xs text-red-700 underline">Esporta CSV</button>
           </div>
           {spese.map(s => (
             <div key={s.id} className="flex items-center gap-2 py-2 border-b border-amber-50">
               <div className="flex-1 min-w-0">
-                <div className="text-sm text-gray-800 truncate">{s.categoria}{s.nota ? ` · ${s.nota}` : ""}</div>
+                <div className="text-sm text-gray-800 truncate">{s.categoria.replace(/^\S+\s/, "")}{s.nota ? ` · ${s.nota}` : ""}</div>
                 <div className="text-xs text-gray-400">{new Date(s.data + "T12:00").toLocaleDateString("it-IT", { day: "numeric", month: "short" })}</div>
               </div>
               <div className="text-right">
@@ -664,146 +644,133 @@ export default function JapanItinerary() {
   const [activeTab, setActiveTab] = useStored("gp-tab", "itinerario");
   useEffect(() => { if (inTrip) setActiveTab("itinerario"); }, []);
   const current = DAYS[activeDay];
-  const colors = cityColorMap[current.city] || cityColorMap.Tokyo;
+  const D = DETTAGLI[current.day];
+  const hotel = hotelDelGiorno(current.day);
+  useEffect(() => {
+    try { document.getElementById("day-" + activeDay)?.scrollIntoView({ inline: "center", block: "nearest" }); } catch {}
+  }, [activeDay, activeTab]);
+  const label = "text-[13px] font-semibold tracking-wider uppercase text-amber-700";
+  const card = "bg-white rounded-[20px] p-[18px]";
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-amber-50 via-orange-50 to-red-50">
-      <div className="bg-gradient-to-r from-red-700 via-red-600 to-amber-600 text-white px-4 py-5">
-        <div className="max-w-4xl mx-auto">
-          <div className="flex items-center gap-3 mb-2">
-            <span className="text-3xl">🇯🇵</span>
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight">Giappone, novembre 2027</h1>
-              <p className="text-red-100 text-sm">6 → 27 novembre · 22 giorni · 15 giorni di ferie · Tokyo ✈️ Osaka</p>
-            </div>
+    <div className="min-h-screen pb-28">
+      <header className="sticky top-0 z-10 bg-amber-50/95 backdrop-blur px-4 pt-4 pb-3">
+        <div className="max-w-2xl mx-auto">
+          <div className="flex justify-between items-center gap-2">
+            <div className="text-[13px] font-semibold tracking-wider text-amber-700">GIAPPONE · NOV 2027</div>
+            {todayIdx < 0 && (
+              <div className="text-[13px] font-semibold text-red-600 bg-red-100 px-2.5 py-1.5 rounded-full">Mancano {-todayIdx} giorni</div>
+            )}
+            {inTrip && (
+              <button onClick={() => { setActiveTab("itinerario"); setActiveDay(todayIdx); }}
+                className="text-[13px] font-semibold text-white bg-red-600 px-3 py-1.5 rounded-full min-h-[32px]">
+                Oggi: giorno {todayIdx + 1}
+              </button>
+            )}
           </div>
-          {todayIdx < 0 && (
-            <div className="inline-block bg-white/15 rounded-full px-3 py-1 text-sm mt-1">⏳ Mancano {-todayIdx} giorni all'arrivo</div>
-          )}
-          {inTrip && (
-            <button onClick={() => { setActiveTab("itinerario"); setActiveDay(todayIdx); }}
-              className="inline-block bg-white text-red-700 font-semibold rounded-full px-3 py-1 text-sm mt-1">
-              📍 Oggi: Giorno {todayIdx + 1} · {DAYS[todayIdx].city}
-            </button>
-          )}
-          <div className="flex flex-wrap gap-1.5 mt-2">
-            {ROUTE.map((r, i) => (
-              <div key={i} className="flex items-center gap-1">
-                <span className={`w-2 h-2 rounded-full ${r.color}`}></span>
-                <span className="text-xs text-red-100">{r.city} <span className="opacity-60">({r.days})</span></span>
-                {i < ROUTE.length - 1 && <span className="text-red-300 text-xs mx-0.5">→</span>}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <div className="max-w-4xl mx-auto px-4">
-        <AvvisiScadenze />
-        <div className="grid grid-cols-3 sm:grid-cols-6 gap-1 mt-4 bg-white rounded-xl p-1 shadow-sm">
-          {[
-            { id: "itinerario", label: "📅 Itinerario" },
-            { id: "logistica", label: "🚉 Logistica" },
-            { id: "budget", label: "💰 Budget" },
-            { id: "consigli", label: "💡 Consigli" },
-            { id: "checklist", label: "✅ Checklist" },
-            { id: "spese", label: "🧾 Spese" },
-          ].map(tab => (
-            <button key={tab.id} onClick={() => setActiveTab(tab.id)}
-              className={`flex-1 py-2.5 px-1 rounded-lg text-xs sm:text-sm font-medium transition-all ${
-                activeTab === tab.id ? "bg-red-600 text-white shadow-md" : "text-gray-600 hover:bg-red-50"}`}>
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-4 pb-8">
           {activeTab === "itinerario" && (
-            <div className="flex flex-col lg:flex-row gap-4">
-              <div className="lg:w-56 flex-shrink-0">
-                <div className="bg-white rounded-xl shadow-sm p-1.5 max-h-80 lg:max-h-[640px] overflow-y-auto">
-                  {DAYS.map((d, i) => {
-                    const dc = cityColorMap[d.city] || cityColorMap.Tokyo;
-                    return (
-                      <button key={i} onClick={() => setActiveDay(i)}
-                        className={`w-full text-left px-2.5 py-1.5 rounded-lg mb-0.5 transition-all flex items-center gap-2 ${
-                          activeDay === i ? "bg-red-50 border border-red-200" : "hover:bg-gray-50"}`}>
-                        <span className={`w-2 h-2 rounded-full flex-shrink-0 ${dc.dot}`}></span>
-                        <div className="min-w-0">
-                          <div className="text-xs text-gray-400">{d.data}{i === todayIdx && <span className="ml-1 text-red-600 font-bold">· OGGI</span>}</div>
-                          <div className={`text-sm truncate ${activeDay === i ? "font-semibold text-red-800" : "text-gray-700"}`}>
-                            {d.icon} {d.city}
-                          </div>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+            <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 mt-3" role="tablist" aria-label="Giorni del viaggio">
+              {DAYS.map((d, i) => {
+                const [wd, n] = d.data.split(" ");
+                const on = i === activeDay;
+                return (
+                  <button key={i} id={"day-" + i} role="tab" aria-selected={on} onClick={() => setActiveDay(i)}
+                    aria-label={`Giorno ${d.day}, ${d.data}, ${d.city}`}
+                    className={`relative flex-none w-[52px] h-[62px] rounded-2xl flex flex-col items-center justify-center gap-0.5 ${
+                      on ? "bg-red-600 text-white" : "bg-white text-amber-900 border border-amber-200"}`}>
+                    <span className="text-[11px] font-semibold uppercase opacity-80">{wd}</span>
+                    <span className="text-xl font-bold font-display leading-none">{n}</span>
+                    {i === todayIdx && <span className={`absolute bottom-1.5 w-1.5 h-1.5 rounded-full ${on ? "bg-white" : "bg-red-600"}`} />}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </header>
 
-              <div className="flex-1">
-                <div className="bg-white rounded-xl shadow-sm overflow-hidden">
-                  <div className={`px-5 py-4 bg-gradient-to-r ${colors.bg} text-white`}>
-                    <div className="text-sm opacity-80">Giorno {current.day} · {current.data} · {current.city}</div>
-                    <h2 className="text-xl font-bold mt-1">{current.icon} {current.title}</h2>
-                  </div>
-                  <div className="p-5 space-y-4">
-                    <div>
-                      <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Programma</h3>
-                      <p className="text-gray-700 leading-relaxed">{current.description}</p>
-                    </div>
-                    {DETTAGLI[current.day] && (
-                      <>
-                        <div>
-                          <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">Ora per ora</h3>
-                          <ol className="border-l-2 border-red-200 ml-1 space-y-2">
-                            {DETTAGLI[current.day].orario.map(([ora, cosa]) => (
-                              <li key={ora + cosa} className="pl-3 relative">
-                                <span className="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-red-500" />
-                                <span className="text-xs font-bold text-red-700 mr-2">{ora}</span>
-                                <span className="text-sm text-gray-700">{cosa}</span>
-                              </li>
-                            ))}
-                          </ol>
-                        </div>
-                        <div>
-                          <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">📍 Su Google Maps</h3>
-                          <div className="flex flex-wrap gap-1.5">
-                            {hotelDelGiorno(current.day) && (
-                              <a href={maps(hotelDelGiorno(current.day)[2])} target="_blank" rel="noopener noreferrer"
-                                className="text-xs px-2.5 py-1.5 rounded-full bg-red-600 text-white">🏨 {hotelDelGiorno(current.day)[1]}</a>
-                            )}
-                            {DETTAGLI[current.day].luoghi.map(q => (
-                              <a key={q} href={maps(q)} target="_blank" rel="noopener noreferrer"
-                                className="text-xs px-2.5 py-1.5 rounded-full bg-white border border-red-200 text-red-700">{q}</a>
-                            ))}
-                          </div>
-                        </div>
-                        <div className="bg-blue-50 rounded-lg p-4 border border-blue-100">
-                          <h3 className="text-xs font-semibold text-blue-700 uppercase tracking-wide mb-1">🚇 Come muoversi</h3>
-                          <ul className="list-disc pl-4 space-y-1 text-sm text-blue-900">
-                            {DETTAGLI[current.day].metro.map(t => <li key={t}>{t}</li>)}
-                          </ul>
-                        </div>
-                        <div className="bg-violet-50 rounded-lg p-4 border border-violet-100">
-                          <h3 className="text-xs font-semibold text-violet-700 uppercase tracking-wide mb-1">🧭 In stazione</h3>
-                          <ul className="list-disc pl-4 space-y-1 text-sm text-violet-900">
-                            {DETTAGLI[current.day].stazioni.map(t => <li key={t}>{t}</li>)}
-                          </ul>
-                        </div>
-                      </>
-                    )}
-                    <div className="bg-amber-50 rounded-lg p-4 border border-amber-100">
-                      <h3 className="text-xs font-semibold text-amber-700 uppercase tracking-wide mb-1">Da sapere</h3>
-                      <p className="text-amber-900 text-sm leading-relaxed">{current.tips}</p>
-                    </div>
-                    <div className="bg-green-50 rounded-lg p-3 border border-green-100">
-                      <h3 className="text-xs font-semibold text-green-700 uppercase tracking-wide mb-1">Costi</h3>
-                      <p className="text-green-900 text-sm">{current.budget}</p>
-                    </div>
-                  </div>
+      <main className="max-w-2xl mx-auto px-4">
+        <AvvisiScadenze />
+        <div className="mt-3">
+          {activeTab === "itinerario" && (
+            <div className="space-y-4">
+              <section>
+                <div className="text-[13px] font-semibold text-amber-700">
+                  Giorno {current.day} · {current.data} · {current.city}{activeDay === todayIdx ? " · oggi" : ""}
                 </div>
-              </div>
+                <h1 className="m-0 mt-1 text-[28px] leading-tight font-bold">{current.title}</h1>
+                {hotel && (
+                  <a href={maps(hotel[2])} target="_blank" rel="noopener noreferrer"
+                    className="mt-3 inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-full bg-white border border-amber-200 text-[13px] font-semibold text-amber-900">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B3261E" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M3 21V8l9-5 9 5v13" /><path d="M9 21v-6h6v6" /></svg>
+                    {hotel[1]}
+                  </a>
+                )}
+              </section>
+
+              {D && (
+                <section className={card}>
+                  <h2 className={`${label} m-0 mb-3`}>Ora per ora</h2>
+                  <ol className="m-0 p-0 list-none">
+                    {D.orario.map(([ora, cosa], i) => (
+                      <li key={ora + cosa} className="grid grid-cols-[48px_14px_minmax(0,1fr)] gap-x-2.5">
+                        <span className="text-sm font-semibold pt-px">{ora}</span>
+                        <span className="flex flex-col items-center" aria-hidden="true">
+                          <span className="w-2.5 h-2.5 mt-[5px] rounded-full bg-white ring-[3px] ring-red-600" />
+                          {i < D.orario.length - 1 && <span className="flex-1 w-0.5 bg-amber-100 mt-1" />}
+                        </span>
+                        <span className="pb-4 text-[15px] leading-snug font-medium">{cosa}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              )}
+
+              {D && (
+                <section className={card}>
+                  <h2 className={`${label} m-0 mb-2`}>Come muoversi</h2>
+                  <ul className="m-0 pl-4 list-disc space-y-1.5 text-[15px] leading-relaxed">
+                    {D.metro.map(t => <li key={t}>{t}</li>)}
+                  </ul>
+                </section>
+              )}
+
+              {D && (
+                <section className="bg-blue-900 text-amber-50 rounded-[20px] p-[18px]">
+                  <h2 className="text-[13px] font-semibold tracking-wider uppercase text-blue-200 m-0 mb-2">In stazione</h2>
+                  <ul className="m-0 pl-4 list-disc space-y-1.5 text-[15px] leading-relaxed">
+                    {D.stazioni.map(t => <li key={t}>{t}</li>)}
+                  </ul>
+                </section>
+              )}
+
+              {D && (
+                <section>
+                  <h2 className={`${label} m-0 mb-2.5`}>Su Google Maps</h2>
+                  <div className="flex flex-wrap gap-2">
+                    {D.luoghi.map(q => (
+                      <a key={q} href={maps(q)} target="_blank" rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 rounded-xl bg-white border border-amber-200 text-sm font-medium text-amber-900">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B3261E" strokeWidth="2.2" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z" /><circle cx="12" cy="9" r="2.5" /></svg>
+                        {q}
+                      </a>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              <section className={card}>
+                <h2 className={`${label} m-0 mb-2`}>Programma</h2>
+                <p className="m-0 text-[15px] leading-relaxed">{current.description}</p>
+              </section>
+              <section className="bg-red-50 rounded-[20px] p-[18px]">
+                <h2 className="text-[13px] font-semibold tracking-wider uppercase text-red-700 m-0 mb-2">Da sapere</h2>
+                <p className="m-0 text-[15px] leading-relaxed">{current.tips}</p>
+              </section>
+              <section className={card}>
+                <h2 className={`${label} m-0 mb-2`}>Costi</h2>
+                <p className="m-0 text-[15px] leading-relaxed">{current.budget}</p>
+              </section>
             </div>
           )}
           {activeTab === "logistica" && <LogisticsSection />}
@@ -812,7 +779,33 @@ export default function JapanItinerary() {
           {activeTab === "checklist" && <ChecklistSection />}
           {activeTab === "spese" && <ExpensesSection />}
         </div>
-      </div>
+      </main>
+
+      <nav aria-label="Sezioni" className="fixed bottom-0 inset-x-0 z-10 bg-white border-t border-amber-200" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
+        <div className="max-w-2xl mx-auto grid grid-cols-6 px-1 pt-2 pb-3">
+          {TABS.map(([id, nome, icona]) => {
+            const on = activeTab === id;
+            return (
+              <button key={id} onClick={() => { setActiveTab(id); window.scrollTo(0, 0); }} aria-current={on ? "page" : undefined}
+                className={`flex flex-col items-center justify-center gap-1 min-h-[52px] text-[11px] font-semibold ${on ? "text-red-600" : "text-amber-700"}`}>
+                <span className={`w-12 h-7 rounded-full flex items-center justify-center ${on ? "bg-red-100" : ""}`}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={icona} /></svg>
+                </span>
+                {nome}
+              </button>
+            );
+          })}
+        </div>
+      </nav>
     </div>
   );
 }
+
+const TABS = [
+  ["itinerario", "Giorni", "M4 5h16v15H4zM4 10h16M9 3v4M15 3v4"],
+  ["logistica", "Mezzi", "M6 4h12v11H6zM6 10h12M8 19l-2 2M16 19l2 2M9 15h.01M15 15h.01"],
+  ["budget", "Budget", "M3 7h18v12H3zM16 13h2M3 7l4-4h10l4 4"],
+  ["consigli", "Info", "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 11v5M12 8h.01"],
+  ["spese", "Spese", "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"],
+  ["checklist", "Lista", "M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"],
+];

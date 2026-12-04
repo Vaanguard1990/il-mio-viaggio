@@ -2,3 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 body { padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+h1, h2 { font-family: "Zen Kaku Gothic New", Inter, sans-serif; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
