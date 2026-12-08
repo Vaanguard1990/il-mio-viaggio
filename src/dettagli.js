@@ -24,15 +24,16 @@ export const DETTAGLI = {
     ],
   },
   2: {
-    luoghi: ["Asakusa Station Ginza Line", "Kaminarimon", "Senso-ji", "Nakamise-dori", "Ueno Park", "Tokyo National Museum", "Ameyoko", "Akihabara Station", "Super Potato Akihabara", "Akihabara Radio Kaikan"],
+    luoghi: ["Asakusa Station Ginza Line", "Kaminarimon", "Senso-ji", "Nakamise-dori", "Ueno Park", "Tokyo National Museum", "Ameyoko", "Akihabara Station", "Super Potato Akihabara", "Akihabara Radio Kaikan", "Kagetsudo Melon Pan Asakusa", "Mandarake Complex Akihabara", "Surugaya Akihabara", "Yellow Submarine Akihabara RPG Shop", "Final Fantasy Eorzea Cafe Akihabara", "EXBAR TOKYO plus Akihabara", "Izumo Ikebukuro UNAGI", "Cadota Toshima Tokyo"],
     orario: [
       ["08:15", "Hibiya da Iriya a Ueno (1 fermata), poi linea Ginza fino ad Asakusa (3 fermate)."],
-      ["08:45", "Kaminarimon, Senso-ji e Nakamise-dori. I negozi della via aprono tra le 9 e le 10."],
+      ["08:45", "Kaminarimon, Senso-ji e Nakamise-dori. I negozi della via aprono tra le 9 e le 10. Melon pan da Kagetsudō, dietro il Senso-ji."],
       ["11:00", "Linea Ginza da Asakusa a Ueno. Parco di Ueno nel foliage, Tokyo National Museum se ti va."],
       ["13:00", "Pranzo ad Ameyoko, la via del mercato tra Ueno e Okachimachi."],
       ["15:00", "JR Yamanote o Keihin-Tohoku da Ueno ad Akihabara (2 fermate)."],
-      ["15:15", "Akihabara: la domenica Chuo-dori è pedonale nel primo pomeriggio. Super Potato, Radio Kaikan, piani alti dei palazzi."],
-      ["21:00", "Hibiya da Akihabara a Iriya, diretta, ~8 minuti."],
+      ["15:15", "Akihabara: la domenica Chuo-dori è pedonale nel primo pomeriggio. Super Potato, Radio Kaikan, piani alti dei palazzi. Per i giochi: Mandarake Complex, Suruga-ya e Yellow Submarine. Il Final Fantasy Eorzea Cafe è solo su prenotazione."],
+      ["19:00", "Cena a Ikebukuro: JR Yamanote da Akihabara (~25 min). Izumo per l'unagi (c'è coda) oppure Cadota, cucina italiana a una fermata col Seibu (prenota)."],
+      ["21:30", "Yamanote da Ikebukuro a Uguisudani (~15 min), poi a piedi."],
     ],
     metro: [
       "Linea Ginza: arancione, lettera G. Ad Asakusa prendi l'uscita 1 per il Kaminarimon.",
@@ -45,16 +46,16 @@ export const DETTAGLI = {
     ],
   },
   3: {
-    luoghi: ["Harajuku Station", "Meiji Jingu", "Takeshita Street", "Omotesando", "Shibuya Scramble Crossing", "Kabe Uranai Shibuya 1-12-24", "Shibuya Sky", "Shinjuku Station West Exit", "Omoide Yokocho", "Tokyu Kabukicho Tower"],
+    luoghi: ["Harajuku Station", "Meiji Jingu", "Takeshita Street", "Omotesando", "Shibuya Scramble Crossing", "Kabe Uranai Shibuya 1-12-24", "Shibuya Sky", "Shinjuku Station West Exit", "Omoide Yokocho", "Tokyu Kabukicho Tower", "Kiddy Land Harajuku", "Japanime Art Gallery Harajuku", "Mandarake Shibuya", "Square Enix Garden Shibuya Sakura Stage", "Yodobashi Camera Shinjuku Watch Building"],
     orario: [
       ["07:30", "A piedi fino a Uguisudani, JR Yamanote direzione Ikebukuro/Shinjuku fino a Harajuku (~30 min, 13 fermate)."],
       ["08:00", "Meiji Jingu: è quasi vuoto a quest'ora. Conta un'ora e mezza."],
-      ["10:00", "Takeshita-dori, poi Omotesando a piedi verso Shibuya."],
-      ["12:00", "Pranzo a Shibuya e Crossing."],
+      ["10:00", "Takeshita-dori, Japanime Art Gallery e Kiddy Land, poi Omotesando a piedi verso Shibuya."],
+      ["12:00", "Pranzo a Shibuya e Crossing. Mandarake Shibuya e Square Enix Garden (Shibuya Sakura Stage, lato sud della stazione)."],
       ["13:30", "Kabe Uranai: ritiri le 9 carte e segui le missioni nel quartiere."],
       ["15:45", "Shibuya Sky: a novembre il sole tramonta verso le 16:35, prenota lo slot delle 15:40-16:00."],
       ["17:30", "Yamanote da Shibuya a Shinjuku (3 fermate)."],
-      ["18:00", "Omoide Yokocho per la cena, poi Kabukicho Tower."],
+      ["18:00", "Omoide Yokocho per la cena, poi Kabukicho Tower. Yodobashi orologi è sul lato ovest, vicino a Omoide Yokocho."],
       ["22:00", "Yamanote da Shinjuku a Uguisudani, diretta (~27 min)."],
     ],
     metro: [
@@ -69,15 +70,15 @@ export const DETTAGLI = {
     ],
   },
   4: {
-    luoghi: ["Tsukiji Station", "Tsukiji Outer Market", "Ginza Station", "Ginza Six", "Kamiyacho Station", "teamLab Borderless Azabudai Hills", "Roppongi Station"],
+    luoghi: ["Tsukiji Station", "Tsukiji Outer Market", "Ginza Station", "Ginza Six", "Kamiyacho Station", "teamLab Borderless Azabudai Hills", "Roppongi Station", "Pokemon Center DX Nihonbashi", "Nidaime Maguro OTORI Kamiosaki", "Takanawa Gateway City"],
     orario: [
       ["07:00", "Hibiya da Iriya a Tsukiji, diretta (~20 min)."],
       ["07:30", "Mercato esterno di Tsukiji: colazione a pezzi tra sushi, tamagoyaki e spiedini."],
       ["10:15", "A piedi fino a Ginza (15 min). I grandi magazzini aprono alle 10-11."],
-      ["13:00", "Pranzo a Ginza."],
+      ["13:00", "Pranzo a Ginza. Il Pokémon Center DX è al Takashimaya di Nihonbashi, una fermata di linea Ginza."],
       ["14:30", "Hibiya da Ginza a Kamiyacho (4 fermate), teamLab Borderless ad Azabudai Hills nell'orario prenotato."],
-      ["17:30", "Roppongi a piedi (10 min) oppure rientro."],
-      ["21:00", "Hibiya da Kamiyacho o Roppongi a Iriya, diretta (~30 min)."],
+      ["17:30", "Roppongi a piedi (10 min), oppure cena da Nidaime Maguro OTORI a Meguro: Hibiya fino a Ebisu, poi una fermata di Yamanote. È aperto fino a tardi."],
+      ["21:00", "Rientro: da Roppongi Hibiya diretta fino a Iriya (~30 min), da Meguro Yamanote fino a Uguisudani (~35 min)."],
     ],
     metro: [
       "Tutta la giornata sulla linea Hibiya (grigia, H) senza cambi: Iriya, Ueno, Akihabara, Ginza, Tsukiji, Kamiyacho e Roppongi sono sulla stessa linea.",
@@ -109,13 +110,13 @@ export const DETTAGLI = {
     ],
   },
   6: {
-    luoghi: ["Nakano Station", "Nakano Broadway", "Mandarake Nakano", "Koenji Station", "Shimokitazawa Station", "Shinjuku Station Odakyu"],
+    luoghi: ["Nakano Station", "Nakano Broadway", "Mandarake Nakano", "Koenji Station", "Shimokitazawa Station", "Shinjuku Station Odakyu", "Jindaiji Temple Chofu"],
     orario: [
       ["10:30", "Partenza con calma: a Nakano molti negozi aprono a mezzogiorno."],
       ["11:00", "Da Uguisudani Yamanote fino a Shinjuku, poi JR Chuo Rapid (arancione) fino a Nakano (1 fermata)."],
       ["11:30", "Nakano Broadway: si entra dalla galleria Sun Mall all'uscita nord. Mandarake apre alle 12."],
       ["13:30", "Pranzo a Nakano."],
-      ["15:00", "Chuo Rapid da Nakano a Koenji (1 fermata): vintage e dischi usati."],
+      ["15:00", "Chuo Rapid da Nakano a Koenji (1 fermata): vintage e dischi usati. In alternativa Jindaiji: Chuo fino a Kichijoji, poi bus (~20 min) per il tempio e la soba della zona."],
       ["17:30", "Chuo fino a Shinjuku, poi Odakyu fino a Shimokitazawa (~8 min)."],
       ["21:30", "Odakyu fino a Shinjuku, Yamanote fino a Uguisudani. Prepara i bagagli."],
     ],
@@ -241,13 +242,13 @@ export const DETTAGLI = {
     ],
   },
   14: {
-    luoghi: ["Kitaoji Station Bus Terminal", "Kinkaku-ji", "Ryoan-ji", "Nishiki Market", "Teramachi Shopping Street Kyoto", "Eikan-do Zenrin-ji", "Kodai-ji"],
+    luoghi: ["Kitaoji Station Bus Terminal", "Kinkaku-ji", "Ryoan-ji", "Nishiki Market", "Teramachi Shopping Street Kyoto", "Eikan-do Zenrin-ji", "Kodai-ji", "Mandarake Kyoto"],
     orario: [
       ["08:00", "Metro Karasuma da Gojo a Kitaoji (~10 min), poi bus 204 o 205 fino a Kinkakuji-michi (~15 min)."],
       ["09:00", "Kinkaku-ji all'apertura."],
       ["10:30", "Ryoan-ji: 20 minuti a piedi sulla Kinukake-no-michi, oppure bus 59."],
       ["12:00", "Bus 59 fino a Shijo Kawaramachi (~40 min)."],
-      ["13:00", "Nishiki Market per pranzare a pezzi, poi Teramachi."],
+      ["13:00", "Nishiki Market per pranzare a pezzi, poi Teramachi e Mandarake Kyoto, in zona Kawaramachi."],
       ["17:30", "Illuminazione serale a Eikan-do (bus 5 fino a Nanzenji-Eikando-michi) o a Kodai-ji (a piedi da Gion)."],
       ["21:00", "Rientro in bus o taxi."],
     ],
@@ -258,7 +259,7 @@ export const DETTAGLI = {
     stazioni: ["A Kitaoji i bus partono dal terminal sopra la metro: segui 'Bus Terminal' e cerca la piattaforma del 204/205 direzione Kinkakuji."],
   },
   15: {
-    luoghi: ["Inari Station JR", "Fushimi Inari Taisha", "Tofukuji Station", "Tofuku-ji", "Kyoto Ramen Koji", "Saga-Arashiyama Station", "Tenryu-ji", "Arashiyama Bamboo Grove", "Togetsukyo Bridge"],
+    luoghi: ["Inari Station JR", "Fushimi Inari Taisha", "Tofukuji Station", "Tofuku-ji", "Kyoto Ramen Koji", "Saga-Arashiyama Station", "Tenryu-ji", "Arashiyama Bamboo Grove", "Togetsukyo Bridge", "Nijo Station JR", "Kyo-no-Yakinikudokoro HIRO Senbon-sanjo"],
     orario: [
       ["05:30", "Primo treno: metro Karasuma da Gojo a Kyoto (1 fermata), poi JR Nara line fino a Inari (2 fermate). In alternativa taxi, ~15 min."],
       ["06:00", "Fushimi Inari: salita fino in cima e ritorno, ~2 ore."],
@@ -267,7 +268,8 @@ export const DETTAGLI = {
       ["10:30", "JR da Tofukuji a Kyoto (1 fermata). Ramen al Kyoto Ramen Koji, 10° piano della stazione."],
       ["12:30", "JR Sagano line da Kyoto a Saga-Arashiyama (~15 min)."],
       ["13:00", "Tenryu-ji, foresta di bambù, ponte Togetsukyo."],
-      ["17:00", "Rientro: JR fino a Kyoto e metro fino a Gojo."],
+      ["17:30", "JR Sagano da Saga-Arashiyama a Nijo (~10 min), poi 10 minuti a piedi: cena di wagyu da Kyo-no-Yakiniku HIRO a Senbon-Sanjo. Meglio prenotare."],
+      ["20:00", "Metro Tozai da Nijo a Karasuma-Oike, poi Karasuma fino a Gojo (~15 min)."],
     ],
     metro: [
       "JR Nara line: solo i treni 'Local' fermano a Inari e Tofukuji. Il Rapid salta queste stazioni.",
@@ -280,18 +282,21 @@ export const DETTAGLI = {
     ],
   },
   16: {
-    luoghi: ["Kyoto Station Hachijo Exit", "To-ji", "Keage Station", "Nanzen-ji", "Philosopher's Path", "Ginkaku-ji", "Byodo-in Uji", "Sanzen-in Ohara"],
+    luoghi: ["Kyoto Station Hachijo Exit", "To-ji", "Keage Station", "Nanzen-ji", "Philosopher's Path", "Ginkaku-ji", "Byodo-in Uji", "Sanzen-in Ohara", "Hieizan-Sakamoto Station", "teuchisoba tsuruki Sakamoto Otsu", "Hiyoshi Taisha"],
     orario: [
       ["07:00", "Metro da Gojo a Kyoto, poi 15 minuti a piedi verso sud dall'uscita Hachijo fino al Toji."],
       ["07:30", "Kobo-ichi: giro dei banchi, colazione al mercato."],
-      ["11:00", "Rientro a Kyoto Station."],
-      ["12:00", "Pomeriggio a scelta: Philosopher's Path e Ginkaku-ji, oppure Uji, oppure Ohara."],
+      ["11:00", "Rientro a Kyoto Station, JR Kosei line fino a Hieizan-Sakamoto (~20 min)."],
+      ["11:45", "A piedi in salita (~20 min) fino a Teuchisoba Tsuruki (鶴屋喜八), soba fatta a mano dal XVII secolo, con giardino. Apre alle 11, chiuso il martedì: all'ora di pranzo c'è coda."],
+      ["13:30", "Hiyoshi Taisha, a pochi minuti: migliaia di aceri, a fine novembre al massimo. Se avanza tempo, funivia di Sakamoto per l'Enryaku-ji sul monte Hiei."],
+      ["16:30", "JR da Hieizan-Sakamoto a Kyoto."],
       ["18:00", "Cena e rientro. Stasera prepara la valigia per il Takkyubin verso Osaka."],
     ],
     metro: [
       "Philosopher's Path: metro Tozai fino a Keage, a piedi passando da Nanzen-ji e poi lungo il canale fino a Ginkaku-ji. È più comodo del bus 100, sempre pieno.",
       "Uji: JR Nara line Rapid da Kyoto a Uji, ~17 minuti.",
       "Ohara: bus Kyoto 17 da Kyoto Station, circa 1 ora.",
+      "Sakamoto: JR Kosei line da Kyoto a Hieizan-Sakamoto. Philosopher's Path, Uji e Ohara restano alternative se cambi idea.",
     ],
     stazioni: ["L'uscita Hachijo (八条口) è sul lato sud di Kyoto Station, opposta alla torre di Kyoto."],
   },
@@ -339,7 +344,7 @@ export const DETTAGLI = {
     ],
   },
   20: {
-    luoghi: ["Minoh-Kayano Station", "Katsuo-ji", "Minoo Falls", "Minoh Station Hankyu", "Ishibashi Handai-mae Station", "Osaka-umeda Station Hankyu"],
+    luoghi: ["Minoh-Kayano Station", "Katsuo-ji", "Minoo Falls", "Minoh Station Hankyu", "Ishibashi Handai-mae Station", "Osaka-umeda Station Hankyu", "Nihonshu Ponytail Tenjinbashi Osaka", "雷ぞう 大阪 福島"],
     orario: [
       ["08:30", "Midosuji da Shinsaibashi fino al capolinea Minoh-Kayano (~40 min). Prendi un treno con destinazione Minoh-Kayano: alcuni si fermano prima."],
       ["09:15", "Bus Hankyu n. 30 dalla fermata 8 fino a Katsuo-ji (~25 min, ¥800, solo pagamento senza contanti)."],
@@ -348,6 +353,8 @@ export const DETTAGLI = {
       ["12:00", "Cascata e momiji tempura."],
       ["13:30", "Discesa a piedi lungo il torrente fino alla stazione Hankyu Minoh (~40 min)."],
       ["14:30", "Hankyu Minoo line fino a Ishibashi Handai-mae, cambio sulla Takarazuka line fino a Osaka-umeda (~30 min)."],
+      ["18:00", "Cena: Nihonshu Ponytail a Tenjinbashi 3-chome, sake e piatti piccoli (~15 min a piedi da Umeda), oppure Raizō a Fukushima, una fermata di JR da Osaka."],
+      ["21:00", "Midosuji da Umeda a Shinsaibashi (~8 min)."],
     ],
     metro: [
       "Non c'è un bus diretto tra Katsuo-ji e la cascata: il taxi è la soluzione più semplice. Al tempio c'è un posteggio taxi con un telefono per chiamarli.",
@@ -358,12 +365,12 @@ export const DETTAGLI = {
     ],
   },
   21: {
-    luoghi: ["Nakazakicho Osaka", "Tenjinbashisuji Shopping Street", "Tenjinbashisuji 6-chome Station", "Ebisucho Station", "Den Den Town", "Midosuji Avenue", "Hozenji Yokocho", "Dotonbori"],
+    luoghi: ["Nakazakicho Osaka", "Tenjinbashisuji Shopping Street", "Tenjinbashisuji 6-chome Station", "Ebisucho Station", "Den Den Town", "Midosuji Avenue", "Hozenji Yokocho", "Dotonbori", "Ramen Chonmage Osaka Tenroku", "Big Magic Namba"],
     orario: [
       ["09:00", "Midosuji fino a Umeda, a piedi verso est fino a Nakazakicho (~15 min)."],
       ["09:30", "Nakazakicho: caffè e negozi vintage nelle case di legno."],
-      ["11:30", "A piedi fino a Tenjinbashisuji (~10 min), pranzo lungo la galleria."],
-      ["14:00", "Sakaisuji line da Tenjinbashisuji 6-chome a Ebisucho, diretta: Den Den Town."],
+      ["11:30", "A piedi fino a Tenjinbashisuji (~10 min), pranzo lungo la galleria: Ramen Chonmage è vicino a Tenjinbashisuji 6-chome."],
+      ["14:00", "Sakaisuji line da Tenjinbashisuji 6-chome a Ebisucho, diretta: Den Den Town. Big Magic per le carte è verso Namba."],
       ["16:30", "A piedi verso Namba e Shinsaibashi lungo il viale Midosuji: tax-free shopping."],
       ["19:00", "Hozenji Yokocho, cena d'addio a Dotonbori."],
     ],
