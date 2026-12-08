@@ -148,7 +148,7 @@ const PRENOTAZIONI = [
   { quando: "Fatto", cosa: "Kanazawa: Hotel Forza Kanazawa (Agoda), 15→18 novembre, Camera Forza Doppia, ¥25.746 pagati in yen con Revolut (buono Agoda −¥1.254), cancellazione gratuita fino al 14 novembre 2027. Tassa di soggiorno ~€3,45 in hotel. Vicino al mercato di Omicho", urgenza: "bassa" },
   { quando: "Fatto", cosa: "Kyoto: Tabist kiki HOTEL KYOTO Gojo Karasuma (Agoda), 18→22 novembre, Superior Twin 18 m², ¥53.907 (≈€309, coupon app −¥3.693) addebitati il 14 novembre 2027, cancellazione gratuita fino al 15 novembre", urgenza: "bassa" },
   { quando: "Fatto", cosa: "Osaka: Shinsaibashi Arty Inn (Agoda), 24→27 novembre, Semi Doppia non fumatori 13 m², Long Stay senza pulizia giornaliera, sauna. ¥19.131 (≈€110) addebitati il 20 novembre 2027, cancellazione gratuita fino al 23 novembre. Check-in 15:00, check-out 11:00", urgenza: "bassa" },
-  { quando: "Fatto", cosa: "Assicurazione: Heymondo Viaggio Premium, 5→27 novembre 2027, stipulata il 29/11/2026, €87,31 pagati con carta di credito, fuori dal budget di €3.500. Assistenza 24h +39 02 2412 8782 (o dall'app Heymondo). Sinistri: sinistri.heymondo@imaitalia.it. Annullamento coperto da Revolut Metal (XCover) fino a €5.000: volo e hotel vanno pagati con Revolut e il piano Metal deve restare attivo fino al rientro", urgenza: "bassa" },
+  { quando: "Fatto", cosa: "Assicurazione: Heymondo Viaggio Premium, 5→27 novembre 2027 (il 28, scalo a Istanbul e volo per Bari, lo copre Revolut Metal: mediche fino a €10 milioni, bagaglio fino a €1.000), stipulata il 29/11/2026, €87,31 pagati con carta di credito, fuori dal budget di €3.500. Assistenza 24h +39 02 2412 8782 (o dall'app Heymondo). Sinistri: sinistri.heymondo@imaitalia.it. Annullamento coperto da Revolut Metal (XCover) fino a €5.000: volo e hotel vanno pagati con Revolut e il piano Metal deve restare attivo fino al rientro", urgenza: "bassa" },
   { quando: "Lug-ago 2027", cosa: "Ryokan a Kinosaki: le camere escono 3-4 mesi prima. Appena aprono, prenota", urgenza: "alta" },
   { quando: "Set-ott 2027", cosa: "Bus Matsumoto→Takayama e bus Nohi per Shirakawago", urgenza: "media" },
   { quando: "Ottobre 2027", cosa: "LEX Kinosaki e Thunderbird (posti riservati)", urgenza: "media" },
@@ -167,7 +167,6 @@ const TASSE = [
 
 // Scadenze di prenotazioni e pagamenti: compaiono in cima all'app nei 30 giorni prima.
 const SCADENZE = [
-  { data: "2026-12-13", testo: "Heymondo: ultimo giorno per recedere senza penali (fine polizza da spostare al 28/11)" },
   { data: "2027-07-01", testo: "Kinosaki: iniziano a uscire le camere per il 22→24/11, prenota appena disponibili" },
   { data: "2027-10-12", testo: "Aprono le prenotazioni per il 12/11: Azusa Shinjuku → Matsumoto (JR-EAST, alle 10 giapponesi = 3:00 in Italia) e bus Matsumoto → Takayama" },
   { data: "2027-10-15", testo: "Aprono i bus Nohi del 15/11: Takayama → Shirakawago e Shirakawago → Kanazawa (due biglietti separati)" },
@@ -440,7 +439,7 @@ function TipsSection() {
 const CHECKLIST = [
   { group: "Da prenotare", items: [
     "Volo Turkish multi-città Bari → Tokyo 5/11, Kansai → Bari 27/11 (pagare con Revolut)",
-    "Heymondo: spostare la fine della polizza al 28/11",
+    "Heymondo: conferma scritta che il recesso della HEY2682772 è annullato",
     "Ryokan a Kinosaki 22→24/11 (budget €500)",
     "Bus Matsumoto → Takayama (12/11)",
     "Bus Nohi Takayama → Shirakawago → Kanazawa (15/11)",
