@@ -20,7 +20,7 @@ export function tripDayIndex(date) {
 
 const DAYS = [
   { day: 1, data: "Sab 6 nov", city: "Tokyo", icon: "✈️", title: "Arrivo a Tokyo",
-    description: "Con il volo previsto (TK50, da prenotare) arrivi a Narita alle 08:40. Trasferimento al Vessel Inn Ueno Iriya Station (prenotato, High Floor Single con vista Skytree e colazione inclusa): Keisei Skyliner fino a Keisei-Ueno (~41 min), poi una fermata di linea Hibiya da Ueno a Iriya, uscita 3 o 4, oppure 15 minuti a piedi. Il check-in è nel pomeriggio: lasci i bagagli in hotel e resti in zona, senza programmi pesanti.",
+    description: "Con il volo TK50 (prenotazione RD7IZN) arrivi a Narita alle 08:40. Trasferimento al Vessel Inn Ueno Iriya Station (prenotato, High Floor Single con vista Skytree e colazione inclusa): Keisei Skyliner fino a Keisei-Ueno (~41 min), poi una fermata di linea Hibiya da Ueno a Iriya, uscita 3 o 4, oppure 15 minuti a piedi. Il check-in è nel pomeriggio: lasci i bagagli in hotel e resti in zona, senza programmi pesanti.",
     tips: "Ricarica la Suica del viaggio precedente alle macchinette: resta valida 10 anni dall'ultimo uso, ma se è rimasta ferma a lungo potrebbe essere in dormienza: in quel caso la riattivano in 30 secondi al banchetto accanto ai tornelli. Preleva contanti ai bancomat 7-Eleven (accettano carte internazionali). Il jet lag è tosto: resta sveglio fino a sera, non cedere al pisolino.",
     budget: "Trasferimento aeroporto: ~€25" },
   { day: 2, data: "Dom 7 nov", city: "Tokyo", icon: "🏯", title: "Tokyo, asse nord-est: Asakusa → Ueno → Akihabara",
@@ -104,7 +104,7 @@ const DAYS = [
     tips: "Il viale Midosuji è gratis e ci passi comunque: i ginkgo ingialliscono tra fine novembre e inizio dicembre, quindi il 26 dovrebbero essere già colorati. Den Den Town è meno turistica di Akihabara e si vede sui prezzi, soprattutto su Super Famicom, PC Engine e Neo Geo. Fai il tax-free oggi e non domani: serve il passaporto e vale sopra ¥5.500 per negozio. Don Quijote a Dotonbori è aperto 24h.",
     budget: "Metro: ~€5 | Shopping: variabile" },
   { day: 22, data: "Sab 27 nov", city: "Osaka", icon: "✈️", title: "Partenza da Osaka (KIX)",
-    description: "Il volo previsto (TK87) parte alle 22:45: lasci la valigia in hotel dopo il check-out delle 11 e hai la giornata libera a Osaka. Il Nankai collega Namba a KIX in 35-45 minuti, quindi parti dall'hotel verso le 19.",
+    description: "Il volo TK87 parte alle 22:45 e arrivi a Bari domenica 28 alle 19:15, dopo 13 ore di scalo a Istanbul: lasci la valigia in hotel dopo il check-out delle 11 e hai la giornata libera a Osaka. Il Nankai collega Namba a KIX in 35-45 minuti, quindi parti dall'hotel verso le 19.",
     tips: "Calcola 3 ore di anticipo per un volo internazionale. A KIX trovi Kit-Kat nei gusti regionali, yatsuhashi di Kyoto e dolci del Kansai. Tieni la Suica per la prossima volta: resta valida 10 anni dall'ultimo utilizzo. Atterri a Bari domenica 28 alle 19:15, dopo lo scalo di 13 ore a Istanbul.",
     budget: "Nankai Rapi:t: ~¥1.700 (~€10), Airport Express ~¥1.000" },
 ];
@@ -118,7 +118,7 @@ const COSTI_PRENOTAZIONI = [
   { voce: "Hotel Kyoto, Tabist kiki", dettaglio: "18→22 nov · ¥53.907, addebito 14/11/2027", eur: 309, stato: "prenotato" },
   { voce: "Ryokan Kinosaki", dettaglio: "22→24 nov · camere in vendita da lug-ago 2027", eur: 500, stato: "previsto" },
   { voce: "Hotel Osaka, Shinsaibashi Arty Inn", dettaglio: "24→27 nov · ¥19.131, addebito 20/11/2027", eur: 110, stato: "prenotato" },
-  { voce: "Volo Turkish Bari → Tokyo, Kansai → Bari", dettaglio: "Tariffa ITA Matrix del 30/11/2026, prenotabile da circa il 7/12", eur: 1252, stato: "previsto" },
+  { voce: "Volo Turkish Bari → Tokyo, Kansai → Bari", dettaglio: "RD7IZN · FlexFly, 2 bagagli da 23 kg, pagato l'8/12/2026", eur: 1312.76, stato: "pagato" },
 ];
 
 const COSTI_IN_LOCO = [
@@ -142,7 +142,7 @@ const TRANSFERS = [
 ];
 
 const PRENOTAZIONI = [
-  { quando: "Da dicembre 2026", cosa: "Volo Turkish multi-città: Bari → Tokyo il 5/11, Kansai → Bari il 27/11. Riferimento ITA Matrix: €1.252. Pagare con Revolut", urgenza: "alta" },
+  { quando: "Fatto", cosa: "Volo Turkish RD7IZN, FlexFly: Bari 5/11 09:30 → Narita 6/11 08:40 (TK1446 + TK50). Kansai sab 27/11 22:45 → Bari dom 28/11 19:15 (TK87 + TK1465, scalo di 13 ore a Istanbul: Touristanbul gratuito). €1.312,76 pagati con Revolut l'8/12/2026. Posto sull'Istanbul → Bari da scegliere quando apre la mappa", urgenza: "bassa" },
   { quando: "Fatto", cosa: "Tokyo: Toshi Center cancellato. Prenotato Vessel Inn Ueno Iriya Station 6→12 novembre, High Floor Single con colazione, ¥84.688 pagati (≈€462, 1.000 punti usati), cancellazione gratuita fino al 4 novembre 2027 alle 23:59 ora giapponese", urgenza: "bassa" },
   { quando: "Fatto", cosa: "Takayama: Hotel Kuretakeso Takayama Ekimae (Agoda), 12→15 novembre, Twin non fumatori con colazione, ¥47.000 (≈€269) pagati, cancellazione gratuita fino al 9 novembre 2027. Check-in 15:00, check-out 10:00, a 190 m dalla stazione e dal terminal bus Nohi", urgenza: "bassa" },
   { quando: "Fatto", cosa: "Kanazawa: Hotel Forza Kanazawa (Agoda), 15→18 novembre, Camera Forza Doppia, ¥25.746 pagati in yen con Revolut (buono Agoda −¥1.254), cancellazione gratuita fino al 14 novembre 2027. Tassa di soggiorno ~€3,45 in hotel. Vicino al mercato di Omicho", urgenza: "bassa" },
@@ -167,7 +167,6 @@ const TASSE = [
 
 // Scadenze di prenotazioni e pagamenti: compaiono in cima all'app nei 30 giorni prima.
 const SCADENZE = [
-  { data: "2026-12-07", testo: "Volo: apre la vendita del ritorno del 27/11, prenota il multi-città Turkish con Revolut" },
   { data: "2026-12-13", testo: "Heymondo: ultimo giorno per recedere senza penali (fine polizza da spostare al 28/11)" },
   { data: "2027-07-01", testo: "Kinosaki: iniziano a uscire le camere per il 22→24/11, prenota appena disponibili" },
   { data: "2027-10-12", testo: "Aprono le prenotazioni per il 12/11: Azusa Shinjuku → Matsumoto (JR-EAST, alle 10 giapponesi = 3:00 in Italia) e bus Matsumoto → Takayama" },

@@ -4,7 +4,7 @@ export const DETTAGLI = {
   1: {
     luoghi: ["Narita Airport Terminal 1", "Keisei Ueno Station", "Iriya Station Tokyo", "Uguisudani Station", "Yanaka Ginza", "Yanaka Cemetery"],
     orario: [
-      ["08:40", "Atterraggio a Narita (volo TK50 previsto). Immigrazione e ritiro bagagli: conta un'ora."],
+      ["08:40", "Atterraggio a Narita (volo TK50). Immigrazione e ritiro bagagli: conta un'ora."],
       ["09:45", "Prima di uscire dall'aeroporto: contanti al bancomat 7-Eleven e controllo della Suica."],
       ["10:15", "Keisei Skyliner fino a Keisei-Ueno (~41 min, posto assegnato)."],
       ["11:15", "Metro Hibiya da Ueno a Iriya, 1 fermata. Lasci la valigia al Vessel Inn (check-in dalle 15)."],
@@ -378,6 +378,8 @@ export const DETTAGLI = {
       ["18:30", "Ritiri la valigia."],
       ["19:00", "A piedi o una fermata di Midosuji fino a Namba, poi Nankai fino a Kansai Airport."],
       ["20:00", "Check-in Turkish al Terminal 1. Volo TK87 alle 22:45."],
+      ["05:50", "Domenica 28: arrivo a Istanbul. Scalo di 13 ore: tour gratuito Touristanbul 08:00-11:30 (desk agli arrivi 30 minuti prima)."],
+      ["19:10", "TK1465 Istanbul → Bari, arrivo alle 19:15."],
     ],
     metro: [
       "Nankai Rapi:t da Namba: ~35 minuti, posto riservato, circa ¥1.700 in tutto. In alternativa il Nankai Airport Express, senza supplemento, ~45 minuti e circa ¥1.000.",
