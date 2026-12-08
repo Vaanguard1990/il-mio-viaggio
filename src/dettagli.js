@@ -426,6 +426,7 @@ export const NUMERI_UTILI = [
   ["Polizia di Tokyo in inglese, 24h", "03-3501-0110", "+81335010110"],
   ["Japan Visitor Hotline (JNTO), 24h, in inglese", "050-3816-2787", "+815038162787"],
   ["Consulto medico non urgente (solo in alcune città, con la SIM italiana può non funzionare)", "#7119", "#7119"],
+  ["Assistenza Heymondo 24h (polizza HEY2682772)", "+39 02 2412 8782", "+390224128782"],
   ["Ambasciata d'Italia a Tokyo", "03-3453-5291", "+81334535291"],
   ["Ambasciata, cellulare per emergenze", "090-3908-1006", "+819039081006"],
   ["Consolato Generale d'Italia a Osaka", "06-4706-5820", "+81647065820"],

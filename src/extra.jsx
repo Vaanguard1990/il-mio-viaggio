@@ -177,7 +177,7 @@ export function NumeriUtili() {
       {NUMERI_UTILI.map(([n, m, t]) => riga(n, m, t))}
       <h2 className={`${label} m-0 mt-4 mb-1`}>Hotel</h2>
       {HOTEL.filter(h => h[3]).map(h => riga(h[1], h[3], telJP(h[3])))}
-      <p className="m-0 mt-3 text-xs text-gray-500">Tocca un numero per chiamare. Assistenza Heymondo: dall'app (chiamata gratuita via internet) o al numero scritto sulla polizza HEY2682772. Carta Revolut persa: bloccala subito dall'app Revolut.</p>
+      <p className="m-0 mt-3 text-xs text-gray-500">Tocca un numero per chiamare. Heymondo si può chiamare anche gratis dall'app, via internet. Carta Revolut persa: bloccala subito dall'app Revolut.</p>
     </section>
   );
 }
