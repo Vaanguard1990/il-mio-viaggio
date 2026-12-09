@@ -414,7 +414,7 @@ function TipsSection() {
     { icon: "💴", title: "Contanti",
       text: "Molti posti accettano solo contanti, soprattutto a Takayama, Shirakawago, Kinosaki e nei templi. ATM internazionali ai 7-Eleven ovunque. Tieni sempre ¥10.000-20.000 addosso e usa una carta senza commissioni sui prelievi." },
     { icon: "🧳", title: "Bagagli",
-      text: "Takkyubin (Yamato Transport) sposta la valigia da hotel a hotel per €12-15, consegna il giorno dopo. Usalo per Tokyo→Kanazawa (a Takayama vai con lo zaino) e Kyoto→Osaka (così a Kinosaki arrivi solo con lo zaino). Coin locker in tutte le stazioni (€3-5) per le gite in giornata." },
+      text: "Takkyubin (Yamato Transport) sposta la valigia da hotel a hotel per €12-15, consegna il giorno dopo. Usalo per Tokyo→Kanazawa (a Takayama vai con lo zaino), Kanazawa→Kyoto e Kyoto→Osaka (così a Kinosaki arrivi solo con lo zaino). Coin locker in tutte le stazioni (€3-5) per le gite in giornata." },
     { icon: "🎒", title: "Cosa mettere in valigia",
       text: "Novembre: 8-17°C in pianura, sotto i 5°C la sera a Takayama e Kanazawa. Vestiti a strati, giacca calda, scarpe già rodate (farai 15-25.000 passi al giorno). Ombrello pieghevole, adattatore tipo A, un asciugamano piccolo per gli onsen." },
   ];
