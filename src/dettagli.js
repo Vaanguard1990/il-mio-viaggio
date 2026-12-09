@@ -118,12 +118,12 @@ export const DETTAGLI = {
       ["13:30", "Pranzo a Nakano."],
       ["15:00", "Chuo Rapid da Nakano a Koenji (1 fermata): vintage e dischi usati. In alternativa Jindaiji: Chuo fino a Kichijoji, poi bus (~20 min) per il tempio e la soba della zona."],
       ["17:30", "Chuo fino a Shinjuku, poi Odakyu fino a Shimokitazawa (~8 min)."],
-      ["21:30", "Odakyu fino a Shinjuku, Yamanote fino a Uguisudani. Prepara i bagagli."],
+      ["21:30", "Odakyu fino a Shinjuku, Yamanote fino a Uguisudani. Prepara lo zaino per Takayama e spedisci la valigia a Kanazawa."],
     ],
     metro: [
       "Il Chuo Rapid nei weekend non ferma a Koenji, ma l'11 novembre è giovedì: ferma.",
       "Da Shimokitazawa alternativa per il rientro: linea Keio Inokashira fino a Shibuya, poi Yamanote.",
-      "Stasera spedisci la valigia con il Takkyubin dalla reception dell'hotel all'hotel di Takayama: viaggi domani con lo zaino.",
+      "Stasera spedisci la valigia con il Takkyubin dalla reception dell'hotel all'Hotel Forza di Kanazawa, con consegna il 15/11 (scrivi la data sul modulo, 配達日 15日). A Takayama vai con lo zaino e il cambio per 3 notti.",
     ],
     stazioni: [
       "A Shinjuku l'Odakyu ha tornelli suoi: dalla JR segui 'Odakyu Line' (linea blu).",
@@ -169,7 +169,7 @@ export const DETTAGLI = {
       ["11:30", "Rientro in centro, Museo Yatai Kaikan."],
       ["13:00", "Pranzo."],
       ["14:00", "Higashiyama Temple Walk (~2 ore), fino al parco Shiroyama."],
-      ["18:00", "Cena e preparazione: stasera dai la valigia al Takkyubin per Kanazawa."],
+      ["18:00", "Cena e zaino pronto per domani: la valigia ti aspetta già a Kanazawa."],
     ],
     metro: [
       "Hida Folk Village: bus Nohi 'Sarubobo' o linea per Hida no Sato dalla piattaforma del Bus Center.",
@@ -180,7 +180,7 @@ export const DETTAGLI = {
   10: {
     luoghi: ["Takayama Nohi Bus Center", "Shirakawago bus terminal", "Shiroyama Viewpoint Shirakawago", "Wada House Shirakawago", "Kanazawa Station East Exit Tsuzumi Gate", "Musashigatsuji bus stop Kanazawa", "Higashi Chaya District"],
     orario: [
-      ["08:30", "Al Nohi Bus Center con lo zaino (la valigia è partita ieri sera col Takkyubin)."],
+      ["08:30", "Al Nohi Bus Center con lo zaino (la valigia ti aspetta all'Hotel Forza, spedita da Tokyo)."],
       ["08:50", "Bus Nohi per Shirakawago (~50 min, posto prenotato)."],
       ["09:45", "Navetta o 20 minuti a piedi fino allo Shiroyama Viewpoint, poi giù nel villaggio."],
       ["11:00", "Wada House, case gassho, pranzo nel villaggio."],
