@@ -304,7 +304,7 @@ export const DETTAGLI = {
   17: {
     luoghi: ["Kyoto Station", "Kinosaki Onsen Station", "Otani River Kinosaki"],
     orario: [
-      ["10:00", "Check-out. La valigia parte col Takkyubin verso l'hotel di Osaka, tu viaggi con lo zaino."],
+      ["10:00", "Check-out. La valigia parte col Takkyubin verso l'Arty Inn di Osaka con consegna il 24/11, tu viaggi con lo zaino."],
       ["10:30", "Limited Express Kinosaki da Kyoto (~2h30). Controlla l'orario esatto: ci sono solo 5 treni al giorno."],
       ["13:30", "Kinosaki Onsen. Molti ryokan vengono a prenderti alla stazione, altrimenti sono 5-10 minuti a piedi."],
       ["15:00", "Check-in, yukata, primi bagni."],

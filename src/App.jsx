@@ -455,6 +455,7 @@ const CHECKLIST = [
     "eSIM comprata e installata",
     "Account JR-WEST e JR-EAST per i treni registrati",
     "Messaggio all'Hotel Forza (Agoda): la valigia arriva col Takkyubin da Tokyo prima del check-in del 15/11",
+    "Messaggio al Tabist kiki e all'Arty Inn (Agoda): arriva una valigia col Takkyubin il giorno del check-in",
     "App Heymondo installata",
     "Suica controllata (eventuale riattivazione)",
     "Piano Revolut Metal attivo",
