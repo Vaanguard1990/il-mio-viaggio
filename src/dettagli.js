@@ -212,12 +212,12 @@ export const DETTAGLI = {
   12: {
     luoghi: ["Myoryuji Ninja Temple", "Nishi Chaya District", "Hakuza Higashiyama Kanazawa", "D.T. Suzuki Museum", "Katamachi Kanazawa"],
     orario: [
+      ["09:00", "Prima di uscire: valigia alla reception del Forza col Takkyubin per il Tabist kiki di Kyoto, così arriva domani. Il corriere passa a ritirare in giornata: se la consegni la sera parte il giorno dopo. Oggi e domani ti basta lo zaino."],
       ["09:30", "Myoryuji, il Tempio Ninja, all'orario prenotato. Nishi Chaya è a 5 minuti."],
       ["12:00", "Pranzo a Omicho: il mercoledì alcuni banchi sono chiusi."],
       ["14:00", "Laboratorio di foglia d'oro (Higashi Chaya) o di Kaga-yuzen."],
       ["16:00", "Museo D.T. Suzuki."],
       ["19:00", "Katamachi per izakaya e jibuni."],
-      ["22:00", "Valigia alla reception del Forza col Takkyubin per il Tabist kiki di Kyoto: arriva domani. Nello zaino il necessario per la prima sera, nel caso arrivi tardi."],
     ],
     metro: ["Myoryuji è oltre il fiume Sai: 25 minuti a piedi dall'hotel o bus fino a Hirokoji."],
     stazioni: ["Domani viaggi solo con lo zaino: al cambio di Tsuruga hai pochi minuti di margine."],
