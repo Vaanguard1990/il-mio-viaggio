@@ -445,3 +445,14 @@ export const COORD = {
   Tokyo: [35.68, 139.77], Nikko: [36.75, 139.6], Matsumoto: [36.24, 137.97], Takayama: [36.14, 137.25],
   Kanazawa: [36.56, 136.66], Kyoto: [35.0, 135.76], Kinosaki: [35.62, 134.81], Osaka: [34.67, 135.5],
 };
+
+// Manhole card lungo l'itinerario: [giorno, città, dove, orari, query Maps]. Fonte: GKP e siti dei comuni, dicembre 2026.
+export const MANHOLE = [
+  [1, "Tokyo 23 quartieri", "Tokyo Tourist Information Center, davanti ai tornelli di Keisei Ueno", "9:30-18:30", "東京観光情報センター 京成上野"],
+  [2, "Taito-ku (Sarazanmai)", "Taito Lifelong Learning Center, Nishi-Asakusa 3-25-16, vicino a Kappabashi", "9:00-20:00, chiuso il 1°, 3° e 5° lunedì del mese", "台東区生涯学習センター"],
+  [7, "Matsumoto", "Centro informazioni turistiche, 50 m a sud del castello (non quello della stazione)", "9:00-17:45", "松本市観光情報センター"],
+  [8, "Takayama", "Nakabashi Tourist Information, accanto al ponte rosso", "9:00-18:00", "中橋観光案内所 高山"],
+  [11, "Kanazawa", "Kanazawa Central Tourist Information, Minamicho 4-1, tra Omicho e Korinbo", "10:00-21:00", "金沢中央観光案内所"],
+  [14, "Kyoto", "Lake Biwa Canal Museum, vicino al Nanzen-ji", "9:00-16:30, chiuso il lunedì", "琵琶湖疏水記念館"],
+  [21, "Osaka", "Osaka City Sewerage Science Museum (anche al municipio o all'ATC)", "orari da verificare", "大阪市下水道科学館"],
+];

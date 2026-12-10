@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { COORD, NUMERI_UTILI, HOTEL, telJP } from "./dettagli.js";
+import { COORD, NUMERI_UTILI, HOTEL, telJP, MANHOLE, maps } from "./dettagli.js";
 
 const label = "text-[13px] font-semibold tracking-wider uppercase text-amber-700";
 const card = "bg-white rounded-[20px] p-[18px]";
@@ -178,6 +178,27 @@ export function NumeriUtili() {
       <h2 className={`${label} m-0 mt-4 mb-1`}>Hotel</h2>
       {HOTEL.filter(h => h[3]).map(h => riga(h[1], h[3], telJP(h[3])))}
       <p className="m-0 mt-3 text-xs text-gray-500">Tocca un numero per chiamare. Heymondo si può chiamare anche gratis dall'app, via internet. Carta Revolut persa: bloccala subito dall'app Revolut.</p>
+    </section>
+  );
+}
+
+// ---------- Manhole card: punti di distribuzione lungo l'itinerario.
+export function ManholeCard() {
+  return (
+    <section className={card}>
+      <h2 className={`${label} m-0 mb-1`}>Manhole card</h2>
+      <p className="m-0 mb-2 text-sm text-gray-500">Gratis, una a persona, solo di persona. Le scorte finiscono: controlla prima di andare.</p>
+      {MANHOLE.map(([g, carta, dove, orari, q]) => (
+        <a key={carta} href={maps(q)} target="_blank" rel="noopener noreferrer" className="flex gap-3 min-h-[48px] py-2 border-b border-gray-100 text-amber-900">
+          <span className="w-9 shrink-0 text-[13px] font-semibold text-red-700 pt-0.5">G{g}</span>
+          <span className="flex-1">
+            <span className="block text-[15px] font-semibold">{carta}</span>
+            <span className="block text-sm">{dove}</span>
+            <span className="block text-xs text-gray-500">{orari}</span>
+          </span>
+        </a>
+      ))}
+      <a href="https://www.gk-p.jp/mhcard/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] mt-2 text-[15px] font-semibold text-red-700 underline">Scorte e aggiornamenti sul sito ufficiale GKP</a>
     </section>
   );
 }

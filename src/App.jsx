@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { DETTAGLI, GUIDA_STAZIONI, hotelDelGiorno, maps, telJP } from "./dettagli.js";
-import { Meteo, useCambio, Convertitore, Biglietti, NumeriUtili } from "./extra.jsx";
+import { Meteo, useCambio, Convertitore, Biglietti, NumeriUtili, ManholeCard } from "./extra.jsx";
 
 // Salvataggio sul telefono: può fallire in modalità privata, quindi ogni accesso è protetto.
 function useStored(key, initial) {
@@ -421,6 +421,7 @@ function TipsSection() {
   return (
     <div className="space-y-4">
     <NumeriUtili />
+    <ManholeCard />
     <div className="bg-white rounded-[20px] p-5">
       <h2 className="text-lg font-bold text-amber-900 mb-4">Consigli pratici</h2>
       <div className="space-y-4">
