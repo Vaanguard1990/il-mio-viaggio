@@ -32,7 +32,7 @@ export const DETTAGLI = {
       ["13:00", "Pranzo ad Ameyoko, la via del mercato tra Ueno e Okachimachi."],
       ["15:00", "JR Yamanote o Keihin-Tohoku da Ueno ad Akihabara (2 fermate)."],
       ["15:15", "Akihabara: la domenica Chuo-dori è pedonale nel primo pomeriggio. Super Potato, Radio Kaikan, piani alti dei palazzi. Per i giochi: Mandarake Complex, Suruga-ya e Yellow Submarine. Il Final Fantasy Eorzea Cafe è solo su prenotazione."],
-      ["19:00", "Cena a Ikebukuro: JR Yamanote da Akihabara (~25 min). Izumo per l'unagi (c'è coda) oppure Cadota, cucina italiana a una fermata col Seibu (prenota)."],
+      ["19:00", "Cena a Ikebukuro: JR Yamanote da Akihabara (~25 min). Izumo per l'unagi (c'è coda) oppure Cadota, cucina italiana a due fermate col Seibu, a Higashi-Nagasaki (prenota)."],
       ["21:30", "Yamanote da Ikebukuro a Uguisudani (~15 min), poi a piedi."],
     ],
     metro: [
@@ -464,7 +464,7 @@ export const CIBO = [
     ["Final Fantasy Eorzea Cafe", "Café a tema", "Akihabara", "¥2.000-5.000", "Da prenotare online", 2, "Final Fantasy Eorzea Cafe Akihabara"],
     ["EXBAR TOKYO plus", "Bar", "Akihabara, passaggio est-ovest della stazione", "¥1.000-5.000", "Apre alle 10", 2, "EXBAR TOKYO plus Akihabara"],
     ["Izumo", "Unagi, izakaya", "Ikebukuro, uscita ovest", "¥2.000-3.000", "11:30-23:00, ultimo ordine alle 22. C'è coda", 2, "Izumo Ikebukuro UNAGI"],
-    ["Cadota", "Italiano", "Nagasaki, a una fermata da Ikebukuro", "¥6.000-10.000", "Da prenotare", 2, "Cadota 4-9-3 Nagasaki Toshima Tokyo"],
+    ["Cadota", "Italiano", "Higashi-Nagasaki, due fermate col Seibu da Ikebukuro", "¥6.000-10.000", "17-22, chiuso il lunedì. Da prenotare", 2, "Cadota 4-9-3 Nagasaki Toshima Tokyo"],
     ["Beasty Coffee", "Caffè", "Tomigaya, tra Yoyogi e Shibuya", "¥1.000-2.000", "Apre alle 9", 3, "Beasty Coffee cafe laboratory Tomigaya"],
     ["Nidaime Maguro OTORI", "Tonno, izakaya", "Kamiosaki, vicino a Meguro", "¥4.000-9.000", "Apre alle 18, chiude tardi. Meglio prenotare", 4, "Nidaime Maguro OTORI Kamiosaki"],
     ["Toyosu Senkyaku Banrai", "Mercato con tanti banchi", "Accanto al mercato di Toyosu", "", "Apre alle 9", null, "Toyosu Senkyaku Banrai"],
