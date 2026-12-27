@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { DETTAGLI, GUIDA_STAZIONI, hotelDelGiorno, maps, telJP } from "./dettagli.js";
-import { Meteo, useCambio, Convertitore, Biglietti, NumeriUtili, ManholeCard } from "./extra.jsx";
+import { Meteo, useCambio, Convertitore, Biglietti, NumeriUtili, ManholeCard, Cibo } from "./extra.jsx";
 
 // Salvataggio sul telefono: può fallire in modalità privata, quindi ogni accesso è protetto.
 function useStored(key, initial) {
@@ -823,6 +823,7 @@ export default function JapanItinerary() {
             </div>
           )}
           {activeTab === "logistica" && <LogisticsSection />}
+          {activeTab === "cibo" && <Cibo vaiAlGiorno={g => { setActiveDay(g - 1); setActiveTab("itinerario"); window.scrollTo(0, 0); }} />}
           {activeTab === "budget" && <BudgetSection />}
           {activeTab === "consigli" && <TipsSection />}
           {activeTab === "checklist" && <ChecklistSection />}
@@ -831,7 +832,7 @@ export default function JapanItinerary() {
       </main>
 
       <nav aria-label="Sezioni" className="fixed bottom-0 inset-x-0 z-10 bg-white border-t border-amber-200" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
-        <div className="max-w-2xl mx-auto grid grid-cols-6 px-1 pt-2 pb-3">
+        <div className="max-w-2xl mx-auto grid grid-cols-7 px-1 pt-2 pb-3">
           {TABS.map(([id, nome, icona]) => {
             const on = activeTab === id;
             return (
@@ -853,6 +854,7 @@ export default function JapanItinerary() {
 const TABS = [
   ["itinerario", "Giorni", "M4 5h16v15H4zM4 10h16M9 3v4M15 3v4"],
   ["logistica", "Mezzi", "M6 4h12v11H6zM6 10h12M8 19l-2 2M16 19l2 2M9 15h.01M15 15h.01"],
+  ["cibo", "Cibo", "M7 3v7a2 2 0 0 0 4 0V3M9 12v9M17 3c-2 1-3 4-3 7h3zM17 10v11"],
   ["budget", "Budget", "M3 7h18v12H3zM16 13h2M3 7l4-4h10l4 4"],
   ["consigli", "Info", "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 11v5M12 8h.01"],
   ["spese", "Spese", "M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"],

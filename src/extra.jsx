@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { COORD, NUMERI_UTILI, HOTEL, telJP, MANHOLE, maps } from "./dettagli.js";
+import { COORD, NUMERI_UTILI, HOTEL, telJP, MANHOLE, CIBO, maps } from "./dettagli.js";
 
 const label = "text-[13px] font-semibold tracking-wider uppercase text-amber-700";
 const card = "bg-white rounded-[20px] p-[18px]";
@@ -200,5 +200,32 @@ export function ManholeCard() {
       ))}
       <a href="https://www.gk-p.jp/mhcard/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-[44px] mt-2 text-[15px] font-semibold text-red-700 underline">Scorte e aggiornamenti sul sito ufficiale GKP</a>
     </section>
+  );
+}
+
+// ---------- Posti dove mangiare, salvati su Google Maps.
+export function Cibo({ vaiAlGiorno }) {
+  return (
+    <div className="space-y-4">
+      <p className="m-0 text-sm text-gray-500">I posti che hai salvato su Google Maps. Tocca il nome per aprirli, il giorno per vedere il programma. Orari e prezzi di dicembre 2026: ricontrollali prima di andare.</p>
+      {CIBO.map(([citta, posti]) => (
+        <section key={citta} className={card}>
+          <h2 className={`${label} m-0 mb-1`}>{citta}</h2>
+          {posti.map(([nome, cosa, zona, prezzo, nota, giorno, q]) => (
+            <div key={nome} className="flex items-start gap-3 py-2 border-b border-gray-100 last:border-0">
+              <a href={maps(q)} target="_blank" rel="noopener noreferrer" className="flex-1 min-w-0 min-h-[44px] text-amber-900">
+                <span className="block text-[15px] font-semibold">{nome}</span>
+                <span className="block text-sm">{[cosa, prezzo].filter(Boolean).join(" · ")}</span>
+                <span className="block text-sm text-gray-500">{zona}</span>
+                {nota && <span className="block text-xs text-gray-500">{nota}</span>}
+              </a>
+              {giorno
+                ? <button onClick={() => vaiAlGiorno(giorno)} aria-label={`Apri il giorno ${giorno}`} className="shrink-0 min-w-[44px] min-h-[44px] px-2 rounded-xl bg-red-50 text-[13px] font-semibold text-red-700">G{giorno}</button>
+                : <span className="shrink-0 min-h-[44px] flex items-center text-xs text-gray-500">Libero</span>}
+            </div>
+          ))}
+        </section>
+      ))}
+    </div>
   );
 }

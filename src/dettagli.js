@@ -260,7 +260,7 @@ export const DETTAGLI = {
     stazioni: ["A Kitaoji i bus partono dal terminal sopra la metro: segui 'Bus Terminal' e cerca la piattaforma del 204/205 direzione Kinkakuji."],
   },
   15: {
-    luoghi: ["Inari Station JR", "Fushimi Inari Taisha", "Tofukuji Station", "Tofuku-ji", "Kyoto Ramen Koji", "Saga-Arashiyama Station", "Tenryu-ji", "Arashiyama Bamboo Grove", "Togetsukyo Bridge", "Nijo Station JR", "Kyo-no-Yakinikudokoro HIRO Senbon-sanjo"],
+    luoghi: ["Inari Station JR", "Fushimi Inari Taisha", "Tofukuji Station", "Tofuku-ji", "Kyoto Ramen Koji", "Saga-Arashiyama Station", "Tenryu-ji", "Arashiyama Bamboo Grove", "Togetsukyo Bridge", "Nijo Station JR", "Kyo-no-Yakinikudokoro HIRO Senbon-sanjo", "Odai Sushi 大鯛寿司 Kyoto"],
     orario: [
       ["05:30", "Primo treno: metro Karasuma da Gojo a Kyoto (1 fermata), poi JR Nara line fino a Inari (2 fermate). In alternativa taxi, ~15 min."],
       ["06:00", "Fushimi Inari: salita fino in cima e ritorno, ~2 ore."],
@@ -455,4 +455,30 @@ export const MANHOLE = [
   [11, "Kanazawa", "Kanazawa Central Tourist Information, Minamicho 4-1, tra Omicho e Korinbo", "10:00-21:00", "金沢中央観光案内所"],
   [14, "Kyoto", "Lake Biwa Canal Museum, vicino al Nanzen-ji", "9:00-16:30, chiuso il lunedì", "琵琶湖疏水記念館"],
   [21, "Osaka", "Osaka City Sewerage Science Museum (anche al municipio o all'ATC)", "orari da verificare", "大阪市下水道科学館"],
+];
+
+// Posti dove mangiare salvati su Google Maps: [nome, cosa, zona, prezzo, nota, giorno o null, query Maps]. Letti il 27/12/2026.
+export const CIBO = [
+  ["Tokyo", [
+    ["Kagetsudō", "Melon pan", "Asakusa, dietro il Senso-ji", "fino a ¥1.000", "Apre alle 9", 2, "Kagetsudo Melon Pan Asakusa 2-7-13"],
+    ["Final Fantasy Eorzea Cafe", "Café a tema", "Akihabara", "¥2.000-5.000", "Da prenotare online", 2, "Final Fantasy Eorzea Cafe Akihabara"],
+    ["EXBAR TOKYO plus", "Bar", "Akihabara, passaggio est-ovest della stazione", "¥1.000-5.000", "Apre alle 10", 2, "EXBAR TOKYO plus Akihabara"],
+    ["Izumo", "Unagi, izakaya", "Ikebukuro, uscita ovest", "¥2.000-3.000", "11:30-23:00, ultimo ordine alle 22. C'è coda", 2, "Izumo Ikebukuro UNAGI"],
+    ["Cadota", "Italiano", "Nagasaki, a una fermata da Ikebukuro", "¥6.000-10.000", "Da prenotare", 2, "Cadota 4-9-3 Nagasaki Toshima Tokyo"],
+    ["Beasty Coffee", "Caffè", "Tomigaya, tra Yoyogi e Shibuya", "¥1.000-2.000", "Apre alle 9", 3, "Beasty Coffee cafe laboratory Tomigaya"],
+    ["Nidaime Maguro OTORI", "Tonno, izakaya", "Kamiosaki, vicino a Meguro", "¥4.000-9.000", "Apre alle 18, chiude tardi. Meglio prenotare", 4, "Nidaime Maguro OTORI Kamiosaki"],
+    ["Toyosu Senkyaku Banrai", "Mercato con tanti banchi", "Accanto al mercato di Toyosu", "", "Apre alle 9", null, "Toyosu Senkyaku Banrai"],
+    ["Panzerotteria Shoto", "Panzerotti, italiano", "Shoto, a ovest di Shibuya", "", "Lunedì e martedì sembra chiuso: controlla prima", null, "Panzerotteria Shoto Shibuya Tokyo"],
+    ["Kanimamire", "Granchio", "Higashi-Ikebukuro", "oltre ¥10.000", "Apre alle 16. Il granchio lo mangi già a Kinosaki", null, "Kanimamire Tokyo Ikebukuro"],
+  ]],
+  ["Kyoto e Otsu", [
+    ["Odai Sushi", "Sushi", "Vicino alla stazione di Saga-Arashiyama", "¥4.000-5.000", "Apre alle 11, il lunedì sembra chiuso", 15, "Odai Sushi 大鯛寿司 Kyoto"],
+    ["HIRO", "Wagyu alla griglia", "Senbon-Sanjo, vicino a Nijo", "¥3.000-7.000", "Apre alle 17. Meglio prenotare", 15, "Kyo-no-Yakinikudokoro HIRO Senbon-sanjo"],
+    ["Teuchisoba Tsuruki", "Soba fatta a mano", "Sakamoto, Otsu", "¥1.000-2.000", "Apre alle 11, chiuso il martedì. A pranzo c'è coda", 16, "teuchisoba tsuruki Sakamoto Otsu"],
+  ]],
+  ["Osaka", [
+    ["Nihonshu Ponytail", "Sake e piatti piccoli", "Tenjinbashi 3-chome", "¥1.000-2.000", "", 20, "Nihonshu Ponytail Tenjinbashi Osaka"],
+    ["Raizō 雷ぞう", "Izakaya", "Fukushima, secondo piano", "¥5.000-6.000", "Chiude alle 23", 20, "雷ぞう 大阪 福島"],
+    ["Ramen Chonmage", "Ramen", "Tenjinbashi 6-chome", "¥1.000-2.000", "Apre alle 11:30", 21, "Ramen Chonmage Osaka Tenroku"],
+  ]],
 ];

@@ -29,3 +29,7 @@ console.log("hotel OK");
 import { telJP, HOTEL as H2 } from "./src/dettagli.js";
 console.assert(telJP("06-6211-8100") === "+81662118100" && telJP("0577-33-7111") === "+81577337111", "telJP");
 console.log(H2.filter(h => h[3]).every(h => /^0\d{1,4}-\d{1,4}-\d{4}$/.test(h[3])) ? "telefoni OK" : "telefoni KO");
+
+import { CIBO } from "./src/dettagli.js";
+const righeCibo = CIBO.flatMap(([, p]) => p);
+console.log(righeCibo.every(r => r.length === 7 && r[6] && (r[5] === null || (r[5] >= 1 && r[5] <= 22))) ? `cibo OK (${righeCibo.length})` : "cibo KO");
